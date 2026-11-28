@@ -3,6 +3,7 @@ export 'custom_widgets/markdown_text_scaling.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:gpt_markdown/custom_widgets/markdown_config.dart';
 import 'package:gpt_markdown/custom_widgets/html_tag.dart';
+import 'package:gpt_markdown/custom_widgets/material_fallback.dart';
 
 // `GptMarkdownConfig` and the builder typedefs are part of the public API —
 // custom components receive a config and consumers pass builders in.
@@ -688,7 +689,10 @@ class GptMarkdown extends StatelessWidget {
       animation.reveals && components == null && inlineComponents == null;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      withMaterialAncestor(context, _buildContent(context));
+
+  Widget _buildContent(BuildContext context) {
     if (animation == GptMarkdownAnimation.none) {
       return _buildDocument(context, data);
     }

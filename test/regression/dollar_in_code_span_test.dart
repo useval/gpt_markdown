@@ -3,9 +3,9 @@ import 'package:gpt_markdown/gpt_markdown.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:val_latex_flutter/val_latex_flutter.dart' show Math;
 
-/// Issue #108. With `useDollarSignsForLatex`, a `$$` or `$` written inside
-/// inline code (a reply explaining LaTeX syntax) paired with a real formula
-/// further down, and everything between rendered as garbled maths.
+/// With `useDollarSignsForLatex`, a `$$` or `$` inside inline code or a code
+/// block is text, not a formula delimiter: it must not pair with a real
+/// formula further down. Replies that explain LaTeX syntax are full of them.
 
 Future<int> _formulas(WidgetTester tester, String data) async {
   await tester.pumpWidget(

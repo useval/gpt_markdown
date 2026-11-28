@@ -162,7 +162,7 @@ abstract class MarkdownComponent {
     // Unicode mode cannot be shared the same way: it rejects identity escapes
     // such as `\~` and `\!` that the built-in patterns use, so compiling the
     // alternation with `unicode: true` throws. Compiled without it, `\p{L}` in
-    // a consumer pattern means a literal `p{L}` and matches nothing (#114).
+    // a consumer pattern means a literal `p{L}` and matches nothing.
     if (components.any((e) => e.exp.isUnicode)) {
       final key =
           'u:${caseSensitive ? '' : 'i'}:'

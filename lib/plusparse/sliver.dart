@@ -118,18 +118,24 @@ class _SliverGptMarkdownState extends State<SliverGptMarkdown> {
     final Widget sliver;
     if (config.components != null || config.inlineComponents != null) {
       sliver = SliverToBoxAdapter(
-        child: MdWidget(context, _source, true, isRoot: true, config: config),
+        child: withMaterialAncestor(
+          context,
+          MdWidget(context, _source, true, isRoot: true, config: config),
+        ),
       );
     } else {
       final gap = blockGap(context, config);
       sliver = SliverList(
         delegate: SliverChildBuilderDelegate(
-          (context, index) => Padding(
-            padding: EdgeInsets.only(top: index == 0 ? 0 : gap),
-            child: _IncrementalMdView(
-              text: _sources[index],
-              config: config,
-              definitions: _definitions,
+          (context, index) => withMaterialAncestor(
+            context,
+            Padding(
+              padding: EdgeInsets.only(top: index == 0 ? 0 : gap),
+              child: _IncrementalMdView(
+                text: _sources[index],
+                config: config,
+                definitions: _definitions,
+              ),
             ),
           ),
           childCount: _sources.length,

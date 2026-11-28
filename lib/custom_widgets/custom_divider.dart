@@ -123,7 +123,7 @@ class RenderDivider extends RenderBox {
 
   /// A rule has no text baseline, as in [performLayout]. Without this override
   /// a dry layout of the paragraph holding it asserts under `IntrinsicWidth`
-  /// and `IntrinsicHeight` (#107).
+  /// and `IntrinsicHeight`.
   @override
   double? computeDryBaseline(
     BoxConstraints constraints,

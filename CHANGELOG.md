@@ -1,8 +1,11 @@
 ## Unreleased
 
-* Fixed: task lists and radio items threw "No Material widget found" when
-  no `Material` sat above `GptMarkdown` (a `WidgetsApp` or Cupertino app,
-  or an overlay). The marker now brings a transparent one when needed (#154).
+* Fixed: Material widgets in a document (task-list checkboxes, radios, the
+  code block's copy button) threw "No Material widget found" in
+  apps with no `Material` above `GptMarkdown`, such as Cupertino apps.
+  `GptMarkdown` and `SliverGptMarkdown` now add a transparent `Material` when
+  none is found, keeping the surrounding text style; an existing one is used
+  as before (#154).
 * Package links point to useval.ai: homepage, documentation and README links.
 * Fixed: on Flutter 3.50, formulas and inline code in a right-to-left
   paragraph showed in swapped order. Flutter now orders them correctly

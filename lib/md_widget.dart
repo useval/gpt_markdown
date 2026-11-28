@@ -170,7 +170,7 @@ class CustomTableColumnWidth extends TableColumnWidth {
     if (_measuringWithoutLayout > 0) {
       // An intrinsic or dry-layout query (`IntrinsicWidth`, `IntrinsicHeight`
       // above the table) must not lay anything out: Flutter asserts on it, and
-      // in release the cell is left without a size and fails in paint (#107).
+      // in release the cell is left without a size and fails in paint.
       return cell.getMaxIntrinsicWidth(double.infinity);
     }
     cell.layout(const BoxConstraints(), parentUsesSize: true);
