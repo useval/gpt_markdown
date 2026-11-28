@@ -1019,8 +1019,8 @@ Widget _defaultLatex(
       displayMode: true,
       block: false,
       // No wrapping or overflow handling: both need a `LayoutBuilder`, which
-      // throws inside `IntrinsicWidth` — the usual chat-bubble shrink-wrap
-      // (#107). `LatexStyle.scrollBlockHorizontally` covers wide formulas
+      // throws inside `IntrinsicWidth`, the usual chat-bubble shrink-wrap.
+      // `LatexStyle.scrollBlockHorizontally` covers wide formulas
       // instead.
       wrap: false,
       overflow: MathOverflow.visible,
