@@ -1,5 +1,6 @@
 ## Unreleased
 
+* Updated syntax highlighting and LaTeX rendering to the Val 1.0 packages.
 * Fixed: Material widgets in a document (task-list checkboxes, radios, the
   code block's copy button) threw "No Material widget found" in
   apps with no `Material` above `GptMarkdown`, such as Cupertino apps.

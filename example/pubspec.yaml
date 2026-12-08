@@ -15,7 +15,7 @@ dependencies:
   gpt_markdown:
     path: ..
   material_ui: ^1.10.0
-  val_latex_flutter: ^0.1.4
+  val_latex_flutter: ^1.0.0
 
 dev_dependencies:
   flutter_test:
