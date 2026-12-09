@@ -14,9 +14,9 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.2.0
-  val_latex_flutter: ^0.1.4
-  val_highlight: ^0.1.1
-  val_highlight_flutter: ^0.1.2
+  val_latex_flutter: ^1.0.0
+  val_highlight: ^1.0.0
+  val_highlight_flutter: ^1.0.0
   flutter_svg: ^2.3.2
   http: ^1.0.0
   xml: ">=6.5.0 <8.0.0"
