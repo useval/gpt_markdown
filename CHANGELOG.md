@@ -1,21 +1,20 @@
-## Unreleased
+## 1.4.2
 
-* Updated syntax highlighting and LaTeX rendering to the Val 1.0 packages.
-* Fixed: Material widgets in a document (task-list checkboxes, radios, the
-  code block's copy button) threw "No Material widget found" in
-  apps with no `Material` above `GptMarkdown`, such as Cupertino apps.
-  `GptMarkdown` and `SliverGptMarkdown` now add a transparent `Material` when
-  none is found, keeping the surrounding text style; an existing one is used
-  as before (#154).
-* Package links point to useval.ai: homepage, documentation and README links.
-* Fixed: on Flutter 3.50, formulas and inline code in a right-to-left
-  paragraph showed in swapped order. Flutter now orders them correctly
-  itself, and the package's workaround for older versions reordered them a
-  second time. The workaround now checks where Flutter put them and only
-  corrects what is wrong, so both old and new Flutter versions are right.
-* Installs on Flutter 3.44 again. `material_ui` 1.3.0 was retracted, so
-  `^1.3.0` resolved only to 1.4.0+, which needs Flutter 3.47. The constraint
-  is now `^1.2.0`.
+### Changed
+
+* Uses the Val 1.0 packages for maths and code highlighting. If your app
+  lists `val_latex_flutter: ^0.1.x` itself, raise it to `^1.0.0`.
+* In formulas, `1,000` renders as `1, 000`, as in LaTeX. Write `1{,}000`
+  for a number.
+
+### Fixed
+
+* Installs on Flutter 3.44 again.
+* Task-list checkboxes and the code block's copy button no longer throw
+  "No Material widget found" in apps without a `Material` ancestor, such as
+  Cupertino apps (#154).
+* On Flutter 3.50, formulas and inline code in right-to-left text no longer
+  show in swapped order.
 
 ## 1.4.1
 

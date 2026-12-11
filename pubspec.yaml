@@ -1,6 +1,6 @@
 name: gpt_markdown
 description: "Powerful Flutter Markdown & LaTeX Renderer: Rich Text, Math, Tables, Links, and Text Selection. Ideal for ChatGPT, Gemini, and more."
-version: 1.4.1
+version: 1.4.2
 homepage: https://useval.ai/gpt-markdown
 documentation: https://useval.ai/docs/gpt-markdown/
 repository: https://github.com/useval/gpt_markdown
