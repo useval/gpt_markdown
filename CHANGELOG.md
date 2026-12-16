@@ -2,6 +2,8 @@
 
 ### Fixed
 
+* `SelectableAdapter` copies its current `selectedText` after the widget
+  rebuilds with a new value. It used to keep copying the first one (#177).
 * Text copied from a `SelectionArea` keeps paragraphs, headings and list
   items on separate lines, includes ordered list numbers, and separates table
   cells with tabs. It used to run them all together (#176).
