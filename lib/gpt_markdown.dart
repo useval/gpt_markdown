@@ -85,6 +85,7 @@ import 'styles/latex_style.dart';
 import 'styles/gpt_markdown_style_sheet.dart';
 import 'custom_widgets/indent_widget.dart';
 import 'custom_widgets/link_button.dart';
+import 'custom_widgets/selection_block.dart';
 
 import 'plusparse/plusparse.dart';
 import 'plusparse/html_tags.dart' show htmlAlign;

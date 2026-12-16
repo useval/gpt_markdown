@@ -1,3 +1,11 @@
+## Unreleased
+
+### Fixed
+
+* Text copied from a `SelectionArea` keeps paragraphs, headings and list
+  items on separate lines, includes ordered list numbers, and separates table
+  cells with tabs. It used to run them all together (#176).
+
 ## 1.4.2
 
 ### Changed

@@ -319,11 +319,13 @@ class _CodeFieldState extends State<CodeField> {
                                     ),
                                     const SizedBox(width: 5),
                                     Flexible(
-                                      child: Text(
-                                        displayName,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: widget.style.languageStyle,
+                                      child: SelectionContainer.disabled(
+                                        child: Text(
+                                          displayName,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: widget.style.languageStyle,
+                                        ),
                                       ),
                                     ),
                                   ],

@@ -473,91 +473,103 @@ class PlusparseRenderer {
     return _blockSpan(
       _TableViewport(
         overflow: tableStyle.overflow ?? TableOverflow.scroll,
-        child: Table(
-          textDirection: config.textDirection,
-          defaultColumnWidth:
-              tableStyle.columnWidth ??
-              _defaultTableColumnWidth(tableStyle.overflow, maxCol),
-          defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-          border: TableBorder.all(
-            width: tableStyle.borderWidth ?? 1,
-            color:
-                tableStyle.borderColor ??
-                Theme.of(context).colorScheme.onSurface,
-            borderRadius: tableRadius == null
-                ? BorderRadius.zero
-                : BorderRadius.all(tableRadius),
-          ),
-          children: List<TableRow>.generate(rows.length, (index) {
-            final row = rows[index];
-            final isHeader = index == 0;
-            // Stripes count data rows, so the header never takes one and the
-            // first row under it is always unstriped.
-            final stripe = tableStyle.rowStripeColor;
-            return TableRow(
-              decoration: isHeader
-                  ? BoxDecoration(
-                      color:
-                          tableStyle.headerBackground ??
-                          Theme.of(context).colorScheme.surfaceContainerHighest,
-                    )
-                  : (stripe != null && index.isEven)
-                  ? BoxDecoration(color: stripe)
-                  : null,
-              children: List<Widget>.generate(maxCol, (col) {
-                final cell = col < row.cells.length ? row.cells[col] : null;
-                if (cell == null || cell.content.isEmpty) {
-                  return const SizedBox();
-                }
-                final cellConfig = columnAlignments[col] == TextAlign.left
-                    ? leftConfig
-                    : config;
-                Widget content = Padding(
-                  padding:
-                      tableStyle.cellPadding ??
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  child: cellConfig.getRich(
-                    ambientScaling: config.blocksRenderDirectly,
-                    TextSpan(
-                      children: _inlineSpans(context, cell.content, cellConfig),
+        child: SelectionBlock(
+          separator: "\n\n",
+          child: Table(
+            textDirection: config.textDirection,
+            defaultColumnWidth:
+                tableStyle.columnWidth ??
+                _defaultTableColumnWidth(tableStyle.overflow, maxCol),
+            defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+            border: TableBorder.all(
+              width: tableStyle.borderWidth ?? 1,
+              color:
+                  tableStyle.borderColor ??
+                  Theme.of(context).colorScheme.onSurface,
+              borderRadius: tableRadius == null
+                  ? BorderRadius.zero
+                  : BorderRadius.all(tableRadius),
+            ),
+            children: List<TableRow>.generate(rows.length, (index) {
+              final row = rows[index];
+              final isHeader = index == 0;
+              // Stripes count data rows, so the header never takes one and the
+              // first row under it is always unstriped.
+              final stripe = tableStyle.rowStripeColor;
+              return TableRow(
+                decoration: isHeader
+                    ? BoxDecoration(
+                        color:
+                            tableStyle.headerBackground ??
+                            Theme.of(
+                              context,
+                            ).colorScheme.surfaceContainerHighest,
+                      )
+                    : (stripe != null && index.isEven)
+                    ? BoxDecoration(color: stripe)
+                    : null,
+                children: List<Widget>.generate(maxCol, (col) {
+                  final cell = col < row.cells.length ? row.cells[col] : null;
+                  if (cell == null || cell.content.isEmpty) {
+                    return const SizedBox();
+                  }
+                  final cellConfig = columnAlignments[col] == TextAlign.left
+                      ? leftConfig
+                      : config;
+                  Widget content = Padding(
+                    padding:
+                        tableStyle.cellPadding ??
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    child: cellConfig.getRich(
+                      ambientScaling: config.blocksRenderDirectly,
+                      TextSpan(
+                        children: _inlineSpans(
+                          context,
+                          cell.content,
+                          cellConfig,
+                        ),
+                      ),
                     ),
-                  ),
-                );
-                // Merged into the ambient style rather than replacing it, so
-                // setting only `fontWeight` keeps the document's family, size
-                // and colour. `getRich` renders the span as given and does not
-                // apply `config.style`, so the header style has to arrive as
-                // an inherited default rather than through the config.
-                final headerStyle = tableStyle.headerTextStyle;
-                if (isHeader && headerStyle != null) {
-                  content = DefaultTextStyle.merge(
-                    style: headerStyle,
-                    child: content,
                   );
-                }
-                // Only a column that pulls its content off the leading edge
-                // needs an alignment box. A left-aligned cell is already
-                // flush left. The box is not free: content-sized columns lay
-                // every cell out twice, once to measure and once for real, so
-                // a redundant wrapper is two extra layouts per cell on top of
-                // one more render object for paint to walk.
-                switch (columnAlignments[col]) {
-                  case TextAlign.center:
-                    content = Center(child: content);
-                    break;
-                  case TextAlign.right:
-                    content = Align(
-                      alignment: Alignment.centerRight,
+                  // Merged into the ambient style rather than replacing it, so
+                  // setting only `fontWeight` keeps the document's family, size
+                  // and colour. `getRich` renders the span as given and does not
+                  // apply `config.style`, so the header style has to arrive as
+                  // an inherited default rather than through the config.
+                  final headerStyle = tableStyle.headerTextStyle;
+                  if (isHeader && headerStyle != null) {
+                    content = DefaultTextStyle.merge(
+                      style: headerStyle,
                       child: content,
                     );
-                    break;
-                  default:
-                    break;
-                }
-                return content;
-              }),
-            );
-          }),
+                  }
+                  // Only a column that pulls its content off the leading edge
+                  // needs an alignment box. A left-aligned cell is already
+                  // flush left. The box is not free: content-sized columns lay
+                  // every cell out twice, once to measure and once for real, so
+                  // a redundant wrapper is two extra layouts per cell on top of
+                  // one more render object for paint to walk.
+                  switch (columnAlignments[col]) {
+                    case TextAlign.center:
+                      content = Center(child: content);
+                      break;
+                    case TextAlign.right:
+                      content = Align(
+                        alignment: Alignment.centerRight,
+                        child: content,
+                      );
+                      break;
+                    default:
+                      break;
+                  }
+                  return SelectionBlock(
+                    separator: col == 0 ? "\n" : "\t",
+                    child: content,
+                  );
+                }),
+              );
+            }),
+          ),
         ),
       ),
     );
