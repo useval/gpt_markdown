@@ -1,3 +1,10 @@
+## Unreleased
+
+### Fixed
+
+* `SelectableAdapter` copies its current `selectedText` after the widget
+  rebuilds with a new value. It used to keep copying the first one (#177).
+
 ## 1.4.2
 
 ### Changed

@@ -58,7 +58,8 @@ class _SelectableAdapter extends SingleChildRenderObjectWidget {
   ) {
     renderObject
       ..selectionColor = DefaultSelectionStyle.of(context).selectionColor!
-      ..registrar = registrar;
+      ..registrar = registrar
+      ..selectedText = selectedText;
   }
 }
 
@@ -74,7 +75,8 @@ class _RenderSelectableAdapter extends RenderProxyBox
     _geometry.addListener(markNeedsPaint);
   }
 
-  final String selectedText;
+  /// The text copied when this widget is selected.
+  String selectedText;
 
   static const SelectionGeometry _noSelection = SelectionGeometry(
     status: SelectionStatus.none,
