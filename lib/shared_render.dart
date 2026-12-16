@@ -333,7 +333,7 @@ Widget _alertTitle(
   }
   final fontSize =
       titleStyle.fontSize ?? DefaultTextStyle.of(context).style.fontSize ?? 14;
-  return config.getRich(
+  final title = config.getRich(
     TextSpan(
       style: titleStyle,
       children: [
@@ -356,6 +356,7 @@ Widget _alertTitle(
     ),
     ambientScaling: config.blocksRenderDirectly,
   );
+  return SelectionBlock(separator: "\n", child: title);
 }
 
 /// The default alert: the title row over the body, beside a bar in the
@@ -589,6 +590,17 @@ Widget unorderedListItem(
   GptMarkdownConfig config,
   Widget child,
 ) {
+  return SelectionBlock(
+    separator: "\n",
+    child: _unorderedListItem(context, config, child),
+  );
+}
+
+Widget _unorderedListItem(
+  BuildContext context,
+  GptMarkdownConfig config,
+  Widget child,
+) {
   final builder = config.unOrderedListBuilder;
   if (builder != null) {
     return builder(context, child, config.copyWith());
@@ -617,6 +629,19 @@ Widget unorderedListItem(
 /// One numbered-list item, honouring [GptMarkdownConfig.orderedListBuilder]
 /// and [ListStyle]. [no] is the number without its trailing dot.
 Widget orderedListItem(
+  BuildContext context,
+  GptMarkdownConfig config,
+  String no,
+  Widget child,
+) {
+  return SelectionBlock(
+    separator: "\n",
+    prefix: config.orderedListBuilder == null ? "$no. " : null,
+    child: _orderedListItem(context, config, no, child),
+  );
+}
+
+Widget _orderedListItem(
   BuildContext context,
   GptMarkdownConfig config,
   String no,
