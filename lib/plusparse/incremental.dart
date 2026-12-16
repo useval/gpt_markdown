@@ -135,6 +135,10 @@ class _IncrementalMdViewState extends State<_IncrementalMdView>
   /// by position. Repeated source has independent widget/controller ownership.
   final Map<(int, String), Widget> _settled = {};
 
+  /// The [SelectionBlock] for each segment widget, reused so that unchanged
+  /// segments are not rebuilt.
+  final Expando<Widget> _selectionBlocks = Expando();
+
   /// How long after the last chunk a reply still counts as arriving.
   ///
   /// Long enough to bridge the gap between tokens, short enough that a reader
@@ -1045,13 +1049,17 @@ class _IncrementalMdViewState extends State<_IncrementalMdView>
       if (_rendered[i].isEmpty) {
         continue;
       }
+      final segment = revealing
+          ? ValueListenableBuilder<int>(
+              valueListenable: _segmentFrames[i],
+              builder: (context, _, _) => _buildSegment(context, i),
+            )
+          : _buildSegment(context, i);
       children.add(
-        revealing
-            ? ValueListenableBuilder<int>(
-                valueListenable: _segmentFrames[i],
-                builder: (context, _, _) => _buildSegment(context, i),
-              )
-            : _buildSegment(context, i),
+        _selectionBlocks[segment] ??= SelectionBlock(
+          separator: "\n\n",
+          child: segment,
+        ),
       );
     }
 
@@ -1120,7 +1128,10 @@ class _IncrementalMdViewState extends State<_IncrementalMdView>
       label: animating && MediaQuery.accessibleNavigationOf(context)
           ? _semanticsLabel()
           : null,
-      child: ExcludeSemantics(excluding: animating, child: column),
+      child: ExcludeSemantics(
+        excluding: animating,
+        child: SelectionBlock(separator: "\n\n", child: column),
+      ),
     );
   }
 

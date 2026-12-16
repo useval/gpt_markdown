@@ -149,11 +149,18 @@ Wrap it, the way you would any text:
 SelectionArea(child: GptMarkdown(reply))
 ```
 
+Copied text keeps the blocks apart: paragraphs and headings are separated by a
+blank line, list items and table rows go on lines of their own, and table cells
+are separated by tabs. An ordered item's number is copied when the selection
+starts at or before the item, so copying a word from inside one does not bring
+the number along. With an `orderedListBuilder`, the number copied is whatever
+text your builder shows. The language label of a code block is not copied.
+
 :::note
-Copying across a block boundary currently yields the text run together, with
-no separators. Every block — a paragraph, a list item, a table cell — is its
-own text widget, and the framework concatenates what it selected from each
-with nothing in between. Text inside one block copies as it reads.
+`SliverGptMarkdown` still copies its top-level blocks run together. The scroll
+view puts its own selection container around them, and that one joins what it
+selected with nothing in between. Within one block — a list, a table — copying
+is the same as above.
 :::
 
 ## Common mistakes
