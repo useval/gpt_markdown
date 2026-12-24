@@ -79,6 +79,14 @@ GptMarkdown(
 
 The widget sizes itself to its content. Place it inside your preferred scrollable chat or document surface.
 
+Or let the package add a ready-made `MarkdownAnswer` widget that follows your app's theme. It shows every change and asks before it writes:
+
+```bash
+dart run gpt_markdown init
+```
+
+[What it does, and how to use it from a script or a coding agent](docs/getting-started.mdx#set-up-with-one-command).
+
 ## ⚡ Streaming AI responses
 
 Rebuild `GptMarkdown` with the complete text received so far. Settled segments are reused while the changing tail updates.
