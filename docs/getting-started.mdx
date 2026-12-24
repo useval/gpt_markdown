@@ -27,6 +27,39 @@ import 'package:gpt_markdown/gpt_markdown.dart';
 One import brings in the widget, the style classes, the builder typedefs and
 `GptMarkdownConfig`.
 
+## Set up with one command
+
+Once the package is installed, this adds a small `MarkdownAnswer` widget to
+your app. Run it in the app's folder:
+
+```bash
+dart run gpt_markdown init
+```
+
+It shows every change and asks before it writes. It uses no account, and it
+never replaces a file of yours. It adds:
+
+- `lib/markdown_answer.dart`, a widget that shows an answer in your app's
+  theme. If that theme is from `package:flutter/material.dart`, the widget
+  passes it on, and `material_ui` is added to your dependencies. An app that
+  shows `GptMarkdown` already gets no widget.
+- `.useval/setup/markdown.json`, a record of what was written. Commit it with
+  the rest, so that running the command again changes nothing.
+
+Then run `flutter pub get` and use `MarkdownAnswer(reply)` where the app shows
+an answer. To undo it, delete the two files and the `material_ui` line.
+
+In a script, or from a coding agent, preview first and then apply exactly that
+plan. If anything changed in between, nothing is written:
+
+```bash
+dart run gpt_markdown init --dry-run --json
+dart run gpt_markdown init --expect-plan PLAN_ID --json
+```
+
+The exit code is 0 when it is done or the plan can be applied, 1 when it
+failed, and 2 for a wrong argument or a plan that cannot be applied yet.
+
 ## Render something
 
 ```dart

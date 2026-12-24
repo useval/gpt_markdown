@@ -1,5 +1,12 @@
 ## Unreleased
 
+### Added
+
+* `dart run gpt_markdown init` adds a `MarkdownAnswer` widget that follows the
+  app's theme. It shows every change and asks before it writes; `--dry-run`
+  and `--json` are for scripts and coding agents. Apps that do not run it are
+  not affected.
+
 ### Fixed
 
 * `SelectableAdapter` copies its current `selectedText` after the widget

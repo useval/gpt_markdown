@@ -1,0 +1,1970 @@
+{
+  "block_text": {
+    "files": {
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "name: a\ndescription: >-\n  dependencies:\n    flutter: no\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:0f4b6cf3dd96f2a5ab8b2552b93216f27ec18c232d49f1ff2666d004ed5aba26",
+          "before": "sha256:d01769b884e663ca42794949d2e9da6f25946a00c72d61dbb30b58d74b0eaae9",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:6ed63763403f1cbd9a619c2449b9099b424cf722ce2110144680f2d62d692892",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Review the changes, then run the same command with --expect-plan and this plan's ID instead of --dry-run.",
+      "operation": "init",
+      "outcome": "ready",
+      "planId": "sha256:72af214e5dd35b79da3023fbca599823b44964ba6f9e3304a88f5a9a73f24476",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "byte_order_mark": {
+    "files": {
+      ".fvmrc": "﻿{\"flutter\":\"3.35.1\"}",
+      "lib/main.dart": "import 'package:flutter/material.dart';\nfinal theme = ThemeData.dark();",
+      "pubspec.yaml": "﻿name: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:fbba31cb77dfd3798b384651afa4bd1aa3bdaa71fcb92eab0ac7f0e6e962155d",
+          "before": "sha256:c2cf09be49b28166c00aef53a815b19f11bcd9f8a6ed9f412bdfaeb89f5d7649",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2 and material_ui ^1.2.0, where gpt_markdown reads its theme"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:bace9df29e93564811bc864a8d1ef6903054be3a73dd7921332276be74ffc9a3",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Material library",
+          "source": "lib/main.dart",
+          "value": "package:flutter/material.dart"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Review the changes, then run the same command with --expect-plan and this plan's ID instead of --dry-run.",
+      "operation": "init",
+      "outcome": "ready",
+      "planId": "sha256:9803b1ecd9e4225e9489bb569378ed1654d6156b404135fc18b724694834d200",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "classic_material": {
+    "files": {
+      "lib/main.dart": "import 'package:flutter/material.dart';\nfinal theme = ThemeData.dark();",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:0dbf7868808f03f08a6ce0fed20f0ed942835347fd67c05c8412b52c0033f7e2",
+          "before": "sha256:102a548643379e9f1922e70e540600debb222940290c17cace59f37da92b7323",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2 and material_ui ^1.2.0, where gpt_markdown reads its theme"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:bace9df29e93564811bc864a8d1ef6903054be3a73dd7921332276be74ffc9a3",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Material library",
+          "source": "lib/main.dart",
+          "value": "package:flutter/material.dart"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Review the changes, then run the same command with --expect-plan and this plan's ID instead of --dry-run.",
+      "operation": "init",
+      "outcome": "ready",
+      "planId": "sha256:7659a932b295358b1e7d7382261ec11be8e1c1d897532d372616f1d203717db7",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "crlf": {
+    "files": {
+      "lib/main.dart": "import 'package:flutter/material.dart';\nfinal theme = ThemeData.dark();",
+      "pubspec.yaml": "name: chat\r\nenvironment:\r\n  sdk: ^3.12.0\r\n  flutter: '>=3.44.0'\r\n\r\ndependencies:\r\n  flutter:\r\n    sdk: flutter\r\n  http: ^1.6.0 # network\r\n\r\ndev_dependencies:\r\n  flutter_test:\r\n    sdk: flutter\r\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:a517d6d04ff03857fba2451f7a2ad40d66b4b8558a87bcbb4dfddb9067b44fd1",
+          "before": "sha256:5bb64150a055b300173660c5ff6e4d74551d02b9088bd1f2d2aae7af7cf2e7bf",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2 and material_ui ^1.2.0, where gpt_markdown reads its theme"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:bace9df29e93564811bc864a8d1ef6903054be3a73dd7921332276be74ffc9a3",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Material library",
+          "source": "lib/main.dart",
+          "value": "package:flutter/material.dart"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Review the changes, then run the same command with --expect-plan and this plan's ID instead of --dry-run.",
+      "operation": "init",
+      "outcome": "ready",
+      "planId": "sha256:5dfe760485952296e00893de7cc0395db04ed1963d091b4e410a4fb165c72384",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "fvm_new": {
+    "files": {
+      ".fvmrc": "{\"flutter\":\"3.50.1\"}",
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:77c7c4a3d4b4573dbe2ae38a1b57e9260d0c1116767125c6fdb9b0b32e371c4b",
+          "before": "sha256:102a548643379e9f1922e70e540600debb222940290c17cace59f37da92b7323",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:6ed63763403f1cbd9a619c2449b9099b424cf722ce2110144680f2d62d692892",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        },
+        {
+          "name": "Flutter in use",
+          "source": ".fvmrc",
+          "value": "3.50.1"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `fvm flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Review the changes, then run the same command with --expect-plan and this plan's ID instead of --dry-run.",
+      "operation": "init",
+      "outcome": "ready",
+      "planId": "sha256:8ae2c6e346885e93771462ac388e33a3ec6e6c5b2ba9bf3afcf4b6786094ca04",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "fvm_old": {
+    "files": {
+      ".fvmrc": "{\"flutter\":\"3.35.1\"}",
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:77c7c4a3d4b4573dbe2ae38a1b57e9260d0c1116767125c6fdb9b0b32e371c4b",
+          "before": "sha256:102a548643379e9f1922e70e540600debb222940290c17cace59f37da92b7323",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:6ed63763403f1cbd9a619c2449b9099b424cf722ce2110144680f2d62d692892",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [
+        {
+          "code": "sdk_version",
+          "message": "This package needs Flutter 3.44.0 or later, and the project uses 3.35.1",
+          "path": ".fvmrc"
+        }
+      ],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        },
+        {
+          "name": "Flutter in use",
+          "source": ".fvmrc",
+          "value": "3.35.1"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `fvm flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Resolve the conflicts, then preview again.",
+      "operation": "init",
+      "outcome": "conflict",
+      "planId": "sha256:c47415f49f75526c50af05bcffd6677a55dd38f071ecf1600c158b3323965fb4",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "git_source": {
+    "files": {
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  gpt_markdown:\n    git:\n      url: https://example.com/a.git\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "create_file",
+          "after": "sha256:6ed63763403f1cbd9a619c2449b9099b424cf722ce2110144680f2d62d692892",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        },
+        {
+          "name": "gpt_markdown",
+          "source": "pubspec.yaml",
+          "value": "a path or git source"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Review the changes, then run the same command with --expect-plan and this plan's ID instead of --dry-run.",
+      "operation": "init",
+      "outcome": "ready",
+      "planId": "sha256:3c217a8899630556746670c2a427f0561530b2bf950636ee9e7e68a5da5da859",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "half_moved": {
+    "files": {
+      "lib/main.dart": "import 'package:flutter/material.dart';\nfinal a = MaterialApp();",
+      "lib/new.dart": "import 'package:material_ui/material_ui.dart';",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:0dbf7868808f03f08a6ce0fed20f0ed942835347fd67c05c8412b52c0033f7e2",
+          "before": "sha256:102a548643379e9f1922e70e540600debb222940290c17cace59f37da92b7323",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2 and material_ui ^1.2.0, where gpt_markdown reads its theme"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:bace9df29e93564811bc864a8d1ef6903054be3a73dd7921332276be74ffc9a3",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Material library",
+          "source": "lib/main.dart",
+          "value": "package:flutter/material.dart"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "check_markdown_colors",
+          "detail": "gpt_markdown 1.4 and later read the theme from the material_ui package, and this app also uses package:flutter/material.dart. Under a theme from there, headings, code and links use default colours unless the theme is passed on.",
+          "title": "Check the colours, above all in dark mode"
+        },
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Review the changes, then run the same command with --expect-plan and this plan's ID instead of --dry-run.",
+      "operation": "init",
+      "outcome": "ready",
+      "planId": "sha256:7659a932b295358b1e7d7382261ec11be8e1c1d897532d372616f1d203717db7",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "inline": {
+    "files": {
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "name: a\ndependencies: {flutter: {sdk: flutter}}\n"
+    },
+    "plan": {
+      "app": null,
+      "candidates": [],
+      "changes": [],
+      "conflicts": [],
+      "detected": [],
+      "hostTasks": [],
+      "missing": [],
+      "nextAction": "gpt_markdown needs a Flutter app: a pubspec.yaml that depends on flutter.",
+      "operation": "init",
+      "outcome": "unsupported",
+      "planId": "sha256:550421c21d0c09fe1da9b58f9662205eca7dc75a65b6dbf9f9ad6dbe32c869b9",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "inner_packages": {
+    "files": {
+      "lib/.hidden/c.dart": "final a = GptMarkdown(text);",
+      "lib/a/build/d.dart": "// x",
+      "lib/build/b.dart": "final a = GptMarkdown(text);",
+      "lib/inner/a.dart": "final a = GptMarkdown(text);",
+      "lib/inner/pubspec.yaml": "name: x",
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:77c7c4a3d4b4573dbe2ae38a1b57e9260d0c1116767125c6fdb9b0b32e371c4b",
+          "before": "sha256:102a548643379e9f1922e70e540600debb222940290c17cace59f37da92b7323",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:6ed63763403f1cbd9a619c2449b9099b424cf722ce2110144680f2d62d692892",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Review the changes, then run the same command with --expect-plan and this plan's ID instead of --dry-run.",
+      "operation": "init",
+      "outcome": "ready",
+      "planId": "sha256:8ae2c6e346885e93771462ac388e33a3ec6e6c5b2ba9bf3afcf4b6786094ca04",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "library": {
+    "files": {
+      "lib/ui.dart": "",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": null,
+      "candidates": [],
+      "changes": [],
+      "conflicts": [],
+      "detected": [],
+      "hostTasks": [],
+      "missing": [],
+      "nextAction": "gpt_markdown needs a Flutter app: a pubspec.yaml that depends on flutter.",
+      "operation": "init",
+      "outcome": "unsupported",
+      "planId": "sha256:550421c21d0c09fe1da9b58f9662205eca7dc75a65b6dbf9f9ad6dbe32c869b9",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "new_app": {
+    "files": {
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:77c7c4a3d4b4573dbe2ae38a1b57e9260d0c1116767125c6fdb9b0b32e371c4b",
+          "before": "sha256:102a548643379e9f1922e70e540600debb222940290c17cace59f37da92b7323",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:6ed63763403f1cbd9a619c2449b9099b424cf722ce2110144680f2d62d692892",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Review the changes, then run the same command with --expect-plan and this plan's ID instead of --dry-run.",
+      "operation": "init",
+      "outcome": "ready",
+      "planId": "sha256:8ae2c6e346885e93771462ac388e33a3ec6e6c5b2ba9bf3afcf4b6786094ca04",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "no_sdk": {
+    "files": {
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "name: chat\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:880a6f9f8af4ea77a00b770446b2e038ca1571e99f2bb344e3cea6bcf9a3d7b4",
+          "before": "sha256:99e202d7baeea34f44d2a7abb08f414fca1732f056cc5794d51bff32b4e001e8",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:6ed63763403f1cbd9a619c2449b9099b424cf722ce2110144680f2d62d692892",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "check_sdk",
+          "detail": "The package needs Dart 3.12.0 and Flutter 3.44.0 or later. The app allows older ones, so check with `flutter --version`.",
+          "title": "Check the installed SDK"
+        },
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Review the changes, then run the same command with --expect-plan and this plan's ID instead of --dry-run.",
+      "operation": "init",
+      "outcome": "ready",
+      "planId": "sha256:8aa162287c64811aa3ce80d92843e570cc19988282e44d09dc240a114951b6f7",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "not_flutter": {
+    "files": {
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "name: a\nenvironment:\n  sdk: ^3.12.0\ndependencies:\n  http: ^1.0.0\n"
+    },
+    "plan": {
+      "app": null,
+      "candidates": [],
+      "changes": [],
+      "conflicts": [],
+      "detected": [],
+      "hostTasks": [],
+      "missing": [],
+      "nextAction": "gpt_markdown needs a Flutter app: a pubspec.yaml that depends on flutter.",
+      "operation": "init",
+      "outcome": "unsupported",
+      "planId": "sha256:550421c21d0c09fe1da9b58f9662205eca7dc75a65b6dbf9f9ad6dbe32c869b9",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "old_sdk": {
+    "files": {
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: '>=2.17.0 <3.0.0'\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:9cfa997e422bc62d984f0fa44b8b15c845bf9d5ebf0d7ca3f857a3d1f92dc207",
+          "before": "sha256:5c366b0408a2246305c0f4168de2488f02a0a69bca12274489d27d57b0b0e778",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:6ed63763403f1cbd9a619c2449b9099b424cf722ce2110144680f2d62d692892",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [
+        {
+          "code": "sdk_version",
+          "message": "This package needs Dart 3.12.0 or later, and the app allows only >=2.17.0 <3.0.0",
+          "path": "pubspec.yaml"
+        }
+      ],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": ">=2.17.0 <3.0.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Resolve the conflicts, then preview again.",
+      "operation": "init",
+      "outcome": "conflict",
+      "planId": "sha256:a1c1a6af3bc0c117fd542a676d8978b180c74c1ee9b16311609c369fde0ddf9f",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "older_present": {
+    "files": {
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  gpt_markdown: ^1.1.0\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "create_file",
+          "after": "sha256:6ed63763403f1cbd9a619c2449b9099b424cf722ce2110144680f2d62d692892",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [
+        {
+          "code": "package_version",
+          "message": "The app allows an older gpt_markdown and does not show Markdown yet. Raise it to ^1.4.2, then preview again.",
+          "path": "pubspec.yaml"
+        }
+      ],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        },
+        {
+          "name": "gpt_markdown",
+          "source": "pubspec.yaml",
+          "value": "^1.1.0"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Resolve the conflicts, then preview again.",
+      "operation": "init",
+      "outcome": "conflict",
+      "planId": "sha256:a30df45e521647bdb1d88d185174b1bf39e46616b025f964d6f447b88cc10cd6",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "own_file": {
+    "files": {
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "lib/markdown_answer.dart": "class Mine {}",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:77c7c4a3d4b4573dbe2ae38a1b57e9260d0c1116767125c6fdb9b0b32e371c4b",
+          "before": "sha256:102a548643379e9f1922e70e540600debb222940290c17cace59f37da92b7323",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:6ed63763403f1cbd9a619c2449b9099b424cf722ce2110144680f2d62d692892",
+          "before": "sha256:c9565f202a70d14663c606d089630d010a7eff14ed72aec4341038936fed3d45",
+          "path": "lib/markdown_answer.dart",
+          "state": "conflict",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [
+        {
+          "code": "file_exists",
+          "message": "A different file is already here, and setup does not replace it. Move it or merge it by hand.",
+          "path": "lib/markdown_answer.dart"
+        }
+      ],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Resolve the conflicts, then preview again.",
+      "operation": "init",
+      "outcome": "conflict",
+      "planId": "sha256:dca40778223511876db13698b9facb5da29e4c640ece3bb7d16a3cd01f87d6e3",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "present_not_shown": {
+    "files": {
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  gpt_markdown: ^1.4.2\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "create_file",
+          "after": "sha256:6ed63763403f1cbd9a619c2449b9099b424cf722ce2110144680f2d62d692892",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        },
+        {
+          "name": "gpt_markdown",
+          "source": "pubspec.yaml",
+          "value": "^1.4.2"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Review the changes, then run the same command with --expect-plan and this plan's ID instead of --dry-run.",
+      "operation": "init",
+      "outcome": "ready",
+      "planId": "sha256:3c217a8899630556746670c2a427f0561530b2bf950636ee9e7e68a5da5da859",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "quoted": {
+    "files": {
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  'http': '^1.6.0' # it's a \"net\"\n  \"async\": any\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:6541bdd64a74e45f6a47006dcb8a3ba75ca149b76e0a6a8a4fec85b14ec4e922",
+          "before": "sha256:32d3c7cd18d9459a96324f600925aada9c82fd3edc4ca2fd9289555d73681160",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:6ed63763403f1cbd9a619c2449b9099b424cf722ce2110144680f2d62d692892",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Review the changes, then run the same command with --expect-plan and this plan's ID instead of --dry-run.",
+      "operation": "init",
+      "outcome": "ready",
+      "planId": "sha256:2e292f28ea323f706fcbfe4998e2fea6845b5cbd3f46c5abfe6b242b49ba0b47",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "shown_already": {
+    "files": {
+      "lib/chat.dart": "final a = GptMarkdown(text); final b = GptMarkdownThemeData();",
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  gpt_markdown: ^1.4.2\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/chat.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Markdown theme",
+          "source": "lib/chat.dart",
+          "value": "set already; left as it is"
+        },
+        {
+          "name": "Markdown",
+          "source": "lib/chat.dart",
+          "value": "shown already; no example is added"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        },
+        {
+          "name": "gpt_markdown",
+          "source": "pubspec.yaml",
+          "value": "^1.4.2"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Nothing to apply. Check that the host tasks are done.",
+      "operation": "init",
+      "outcome": "unchanged",
+      "planId": "sha256:208bc5a82b0045fc7d11ba94c7237ad5f5bea2375a02398d5031c7d7771ab282",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "shown_in_classic": {
+    "files": {
+      "lib/chat.dart": "final a = GptMarkdown(text);",
+      "lib/main.dart": "import 'package:flutter/material.dart';\nfinal theme = ThemeData.dark();",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  gpt_markdown: ^1.4.2\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Material library",
+          "source": "lib/main.dart",
+          "value": "package:flutter/material.dart"
+        },
+        {
+          "name": "Markdown",
+          "source": "lib/chat.dart",
+          "value": "shown already; no example is added"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        },
+        {
+          "name": "gpt_markdown",
+          "source": "pubspec.yaml",
+          "value": "^1.4.2"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "check_markdown_colors",
+          "detail": "gpt_markdown 1.4 and later read the theme from the material_ui package, and this app also uses package:flutter/material.dart. Under a theme from there, headings, code and links use default colours unless the theme is passed on.",
+          "title": "Check the colours, above all in dark mode"
+        },
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Nothing to apply. Check that the host tasks are done.",
+      "operation": "init",
+      "outcome": "unchanged",
+      "planId": "sha256:208bc5a82b0045fc7d11ba94c7237ad5f5bea2375a02398d5031c7d7771ab282",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "tabs": {
+    "files": {
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "name: a\ndependencies:\n\tflutter:\n\t\tsdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [],
+      "conflicts": [
+        {
+          "code": "unreadable_manifest",
+          "message": "This file is written in a way that cannot be read safely",
+          "path": "pubspec.yaml"
+        }
+      ],
+      "detected": [],
+      "hostTasks": [],
+      "missing": [],
+      "nextAction": "Resolve the conflicts, then preview again.",
+      "operation": "init",
+      "outcome": "conflict",
+      "planId": "sha256:602307144d4841afb6d617b49692c908afdd592754b1c7a16b0e0c1ac2897c06",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "unicode": {
+    "files": {
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "# Ünïcödé 😀 لعربية\nname: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:7d506aa00a5e9835e1eea337420f126735df822e17cf710403ffebf9fc6a1d82",
+          "before": "sha256:e1f8a84c10ed5087d4a1448eff0ce1e278a84fc1201c7129dc68ab5b075d9974",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:6ed63763403f1cbd9a619c2449b9099b424cf722ce2110144680f2d62d692892",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Review the changes, then run the same command with --expect-plan and this plan's ID instead of --dry-run.",
+      "operation": "init",
+      "outcome": "ready",
+      "planId": "sha256:bd3f3e4807e10354223f363ae0c54bf3091bc48befefe94104a1fb38c347db17",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "unsorted": {
+    "files": {
+      "lib/main.dart": "import 'package:flutter/material.dart';\nfinal theme = ThemeData.dark();",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: ^3.12.0\n  flutter: '>=3.44.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  zed: ^1.0.0\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:12edb9b0c2524a95a33f48ef6e29d5aa5a2a605cd08c9b5efef60f9d65972af9",
+          "before": "sha256:12bc14a9b98625946400b17e9ed00ca0030c6ae90fad05d8717dfce837232401",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2 and material_ui ^1.2.0, where gpt_markdown reads its theme"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:bace9df29e93564811bc864a8d1ef6903054be3a73dd7921332276be74ffc9a3",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Material library",
+          "source": "lib/main.dart",
+          "value": "package:flutter/material.dart"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.12.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.44.0"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Review the changes, then run the same command with --expect-plan and this plan's ID instead of --dry-run.",
+      "operation": "init",
+      "outcome": "ready",
+      "planId": "sha256:79932595b46acc1967eff7cb7196ff85106deb975e21f4aad86b06c008c314b5",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "wide_indent": {
+    "files": {
+      "lib/main.dart": "import 'package:flutter/material.dart';\nfinal theme = ThemeData.dark();",
+      "pubspec.yaml": "# app\nname: a\n\ndependencies:\n    # core\n    flutter:\n        sdk: flutter\n\n    kit:\n#        path: x\n\n        git:\n\n            url: x\n\n# fonts\nflutter:\n    uses-material-design: true\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:6aa17405ecca0a38f45faa0620c527507ceb1262b1fe6ba6fb29d94b7ba0e9f9",
+          "before": "sha256:583c895b7befa251ab519c1788b9ef64556e55ef35d6d92a92db3c278ee3d2d3",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2 and material_ui ^1.2.0, where gpt_markdown reads its theme"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:bace9df29e93564811bc864a8d1ef6903054be3a73dd7921332276be74ffc9a3",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Material library",
+          "source": "lib/main.dart",
+          "value": "package:flutter/material.dart"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "check_sdk",
+          "detail": "The package needs Dart 3.12.0 and Flutter 3.44.0 or later. The app allows older ones, so check with `flutter --version`.",
+          "title": "Check the installed SDK"
+        },
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Review the changes, then run the same command with --expect-plan and this plan's ID instead of --dry-run.",
+      "operation": "init",
+      "outcome": "ready",
+      "planId": "sha256:7f4a7d850229814e5afbac7973be9ea30072be56490ee8de844d9b5e18c47874",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  },
+  "wide_sdk": {
+    "files": {
+      "lib/main.dart": "final theme = ThemeData(useMaterial3: true);",
+      "pubspec.yaml": "name: chat\nenvironment:\n  sdk: ^3.5.0\n  flutter: '>=3.20.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.6.0 # network\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n"
+    },
+    "plan": {
+      "app": ".",
+      "candidates": [],
+      "changes": [
+        {
+          "action": "add_dependency",
+          "after": "sha256:230073f8cba9824d4c698e9af92dab19d2c76fe168baefa7a0e0694a84314214",
+          "before": "sha256:1a983171196af0071865afa0fc820f180d7f13a88cca692f21b1adc1cd358bdc",
+          "path": "pubspec.yaml",
+          "state": "planned",
+          "summary": "Depend on gpt_markdown ^1.4.2"
+        },
+        {
+          "action": "create_file",
+          "after": "sha256:6ed63763403f1cbd9a619c2449b9099b424cf722ce2110144680f2d62d692892",
+          "before": null,
+          "path": "lib/markdown_answer.dart",
+          "state": "planned",
+          "summary": "A widget that shows an answer in the app's own theme"
+        }
+      ],
+      "conflicts": [],
+      "detected": [
+        {
+          "name": "theme",
+          "source": "lib/main.dart",
+          "value": "the app's own"
+        },
+        {
+          "name": "Dart",
+          "source": "pubspec.yaml",
+          "value": "^3.5.0"
+        },
+        {
+          "name": "Flutter",
+          "source": "pubspec.yaml",
+          "value": ">=3.20.0"
+        }
+      ],
+      "hostTasks": [
+        {
+          "code": "check_sdk",
+          "detail": "The package needs Dart 3.12.0 and Flutter 3.44.0 or later. The app allows older ones, so check with `flutter --version`.",
+          "title": "Check the installed SDK"
+        },
+        {
+          "code": "install_dependencies",
+          "detail": "Run `flutter pub get`. This downloads gpt_markdown from pub.dev, unless a copy is already there.",
+          "title": "Install the dependency"
+        },
+        {
+          "code": "use_widget",
+          "detail": "Use MarkdownAnswer(text) where the app shows an AI answer today, inside a scrollable view.",
+          "title": "Show answers with it"
+        }
+      ],
+      "missing": [],
+      "nextAction": "Review the changes, then run the same command with --expect-plan and this plan's ID instead of --dry-run.",
+      "operation": "init",
+      "outcome": "ready",
+      "planId": "sha256:b9b3bb6354007d07f22327ae424e57697083932f64829800e700ac5dbe436cf8",
+      "product": "markdown",
+      "recipe": {
+        "formatVersion": 1,
+        "package": {
+          "name": "gpt_markdown",
+          "version": "1.4.2"
+        },
+        "product": "markdown",
+        "recipeVersion": "1.4.2-1",
+        "requires": {
+          "dart": "3.12.0",
+          "flutter": "3.44.0"
+        }
+      },
+      "recordPath": ".useval/setup/markdown.json",
+      "remoteOperations": [],
+      "schemaVersion": 1
+    }
+  }
+}
