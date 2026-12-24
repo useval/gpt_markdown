@@ -116,7 +116,7 @@ SetupPlan planSetup(AppFolder folder, {Map<String, String>? environment}) {
 
 String _decoded(List<int> bytes) {
   try {
-    return utf8.decode(bytes);
+    return decodeText(bytes);
   } on FormatException {
     return '';
   }
@@ -209,7 +209,7 @@ String? _pinnedFlutter(AppFolder folder) {
   final bytes = folder.read('.fvmrc');
   if (bytes == null) return null;
   try {
-    final data = jsonDecode(utf8.decode(bytes));
+    final data = jsonDecode(decodeText(bytes));
     final version = data is Map<String, Object?> ? data['flutter'] : null;
     return version is String ? version : null;
   } on FormatException {

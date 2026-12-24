@@ -172,6 +172,7 @@ void main() {
       (record) => record['files'] = {'../outside': 'sha256:0'},
       (record) => record['files'] = {_widget: 1},
       (record) => record.remove('edits'),
+      (record) => (record['recipe']! as Map)['requires'] = 'x',
     ]) {
       app
         ..write(SetupRecord.path, good)

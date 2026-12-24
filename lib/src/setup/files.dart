@@ -128,11 +128,22 @@ const _generated = {
   'coverage', //
 };
 
+/// The text of a file, with the byte order mark that [utf8] would drop. Throws
+/// a [FormatException] when it is not UTF-8.
+String decodeText(List<int> bytes) {
+  final marked =
+      bytes.length >= 3 &&
+      bytes[0] == 0xef &&
+      bytes[1] == 0xbb &&
+      bytes[2] == 0xbf;
+  return '${marked ? '\uFEFF' : ''}${utf8.decode(bytes)}';
+}
+
 /// Whether [bytes] are what setup wrote. Git may have changed the line endings.
 bool isWritten(List<int> bytes, String digest) {
   if (sha256Digest(bytes) == digest) return true;
   try {
-    final text = utf8.decode(bytes).replaceAll('\r\n', '\n');
+    final text = decodeText(bytes).replaceAll('\r\n', '\n');
     return sha256Digest(utf8.encode(text)) == digest;
   } on FormatException {
     return false;

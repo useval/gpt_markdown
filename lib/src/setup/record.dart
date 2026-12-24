@@ -22,7 +22,7 @@ class SetupRecord {
     final bytes = app.read(path);
     if (bytes == null) return null;
     try {
-      final data = jsonDecode(utf8.decode(bytes)) as Map<String, Object?>;
+      final data = jsonDecode(decodeText(bytes)) as Map<String, Object?>;
       if (_isSound(data)) return SetupRecord._(data);
     } on FormatException {
       // Reported below.
@@ -46,6 +46,8 @@ class SetupRecord {
     final record = SetupRecord._(data);
     final package = record.recipe['package'] as Map<String, Object?>;
     package['version'] as String;
+    final requires = record.recipe['requires'] as Map<String, Object?>?;
+    (requires?['dart'] as String?, requires?['flutter'] as String?);
     data['planId'] as String;
     final paths = [
       ...record.files.keys,

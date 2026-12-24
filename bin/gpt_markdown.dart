@@ -89,7 +89,10 @@ SetupFailure _invalid(String problem) => SetupFailure(
   '$problem. See `dart run gpt_markdown --help`.',
 );
 
-bool get _isPerson => stdin.hasTerminal && stderr.hasTerminal;
+/// `stderr.hasTerminal` is false in a terminal that does not report its size.
+bool get _isPerson =>
+    stdioType(stdin) == StdioType.terminal &&
+    stdioType(stderr) == StdioType.terminal;
 
 /// Refuses a plan nobody reviewed, or one that is no longer the reviewed one.
 void _checkAgreed(SetupPlan plan, String? expected, {required bool person}) {
