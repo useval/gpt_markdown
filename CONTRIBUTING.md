@@ -46,6 +46,8 @@ argument lists them. The ones you will use most:
 `./scripts/check.sh`, which covers the package and the `example`,
 `example_ai_chat` and `widgetbook` apps, with `flutter analyze --fatal-infos`.
 
+- **Add-ons under `packages/`** are tested by their own CI job, not by
+  `just check`. Run `flutter analyze` and `flutter test` in the add-on's folder.
 - **A fixed bug gets a regression test** in `test/regression/`. A known bug
   that is not fixed yet can be recorded in `test/bugs/`; see
   [test/README.md](test/README.md).

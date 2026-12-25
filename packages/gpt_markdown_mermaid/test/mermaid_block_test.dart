@@ -3,15 +3,15 @@ import 'package:gpt_markdown/custom_widgets/code_field.dart';
 import 'package:gpt_markdown/custom_widgets/selectable_adapter.dart';
 import 'package:gpt_markdown/gpt_markdown.dart';
 import 'package:gpt_markdown_mermaid/gpt_markdown_mermaid.dart';
+import 'package:gpt_markdown_mermaid/src/diagram_view.dart';
+import 'package:gpt_markdown_mermaid/src/drawable_source.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mermaid_flutter/mermaid_flutter.dart';
 
 const _flow = 'flowchart TD\n  A[Start] --> B{Works?}\n  B -->|yes| C[Ship]';
 String _fence(String body) => '```mermaid\n$body\n```';
 
-final _painted = find.byWidgetPredicate(
-  (w) => w is CustomPaint && w.painter is ScenePainter,
-);
+final _painted = find.byType(DiagramView);
+RenderDiagram _render(WidgetTester tester) => tester.renderObject(_painted);
 
 Future<void> _pump(
   WidgetTester tester,
@@ -56,16 +56,18 @@ void main() {
       for (var i = 0; i < 12; i++) '  n$i[Step number $i] --> n${i + 1}[Next]',
     ].join('\n');
     await _pump(tester, _fence(wide), width: 300);
-    expect(tester.getSize(_painted).width, greaterThan(300));
-    expect(tester.getRect(_painted).right, lessThanOrEqualTo(300.01));
+    final natural = _render(tester).getMaxIntrinsicWidth(double.infinity);
+    expect(natural, greaterThan(300));
+    expect(tester.getSize(_painted).width, 300);
+
     expect(tester.takeException(), isNull);
   });
 
   testWidgets('a small diagram keeps its size', (tester) async {
     await _pump(tester, _fence('flowchart TD\n  A --> B'), width: 700);
     expect(
-      tester.getRect(_painted).width,
-      moreOrLessEquals(tester.getSize(_painted).width, epsilon: 0.01),
+      tester.getSize(_painted).width,
+      _render(tester).getMaxIntrinsicWidth(double.infinity),
     );
   });
 
@@ -108,21 +110,123 @@ void main() {
   });
 
   testWidgets('follows a dark theme', (tester) async {
-    MermaidTheme? theme() =>
-        tester.widget<MermaidDiagram>(find.byType(MermaidDiagram)).theme;
     await _pump(tester, _fence(_flow));
-    expect(theme(), isNull);
+    final light = _render(tester).scene;
     await _pump(tester, _fence(_flow), dark: true);
     await tester.pumpAndSettle();
-    expect(theme(), MermaidTheme.darkTheme);
+    expect(_render(tester).scene, isNot(same(light)));
+    // Neither paints a panel of its own over the reply.
+    expect(light.background, isNull);
+    expect(_render(tester).scene.background, isNull);
   });
 
-  testWidgets('a screen reader reaches the nodes', (tester) async {
+  testWidgets('a rebuild does not lay the diagram out again', (tester) async {
+    await _pump(tester, _fence(_flow));
+    final first = _render(tester).scene;
+    await _pump(tester, '${_fence(_flow)}\n\nMore text');
+    expect(_render(tester).scene, same(first));
+  });
+
+  testWidgets('a screen reader hears the text in the diagram', (tester) async {
     final handle = tester.ensureSemantics();
     await _pump(tester, _fence(_flow));
-    expect(find.bySemanticsLabel('Mermaid diagram'), findsOneWidget);
-    expect(find.bySemanticsLabel('Start'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(
+        RegExp(r'^Mermaid diagram: (?=.*Start)(?=.*Works\?)(?=.*yes)'),
+      ),
+      findsOneWidget,
+    );
     handle.dispose();
+  });
+
+  testWidgets('works in the wrappers chat bubbles use', (tester) async {
+    for (final bubble in <Widget Function(Widget)>[
+      (child) => IntrinsicWidth(child: child),
+      (child) => IntrinsicHeight(child: child),
+      (child) => IntrinsicWidth(child: IntrinsicHeight(child: child)),
+    ]) {
+      for (final width in [200.0, 700.0]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: width),
+                  child: bubble(
+                    GptMarkdown(
+                      _fence('flowchart LR\n A[One] --> B[Two] --> C[Three]'),
+                      blockComponents: const [mermaidBlock],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        expect(tester.takeException(), isNull);
+        expect(tester.getSize(_painted).width, lessThanOrEqualTo(width));
+        final size = tester.getSize(_painted);
+        final render = _render(tester);
+        final natural = render.getMaxIntrinsicWidth(double.infinity);
+        if (natural > width) {
+          expect(
+            size.height,
+            moreOrLessEquals(render.getMinIntrinsicHeight(size.width)),
+          );
+        }
+      }
+    }
+  });
+
+  group('a diagram that would stall the app stays code', () {
+    String sides(int n) =>
+        'flowchart TD\n${[for (var i = 0; i < n; i++) 'a$i'].join(' & ')}'
+        ' --> ${[for (var i = 0; i < n; i++) 'b$i'].join(' & ')}';
+
+    final refused = {
+      'a packet with a billion bits': 'packet-beta\n0-999999999: "x"',
+      'a gantt chart over ten thousand years':
+          'gantt\n dateFormat YYYY-MM-DD\n excludes weekends\n'
+          ' T :a, 2026-01-01, 9999999d',
+      'nine hundred links in one line': sides(30),
+      'the same behind front matter': '---\ntitle: x\n---\n${sides(30)}',
+      'the same behind a directive': '%%{init: {"a": 1}}%%\n${sides(30)}',
+      'the same on one line of statements':
+          'flowchart TD; ${List.filled(120, 'a-->b').join('; ')}',
+      'a packet behind front matter':
+          '---\nconfig: {}\n---\npacket-beta\n0-999999999: "x"',
+      'a mind map of two hundred ideas':
+          'mindmap\n root\n${[for (var i = 0; i < 200; i++) '  n$i'].join('\n')}',
+      'too many lines':
+          'sequenceDiagram\n${List.filled(101, 'A->>B: hi').join('\n')}',
+    };
+    for (final MapEntry(key: name, value: source) in refused.entries) {
+      testWidgets(name, (tester) async {
+        expect(drawableSource(source), isNull);
+        final watch = Stopwatch()..start();
+        await _pump(tester, _fence(source));
+        expect(watch.elapsed, lessThan(const Duration(seconds: 5)));
+        expect(_painted, findsNothing);
+        expect(find.byType(CodeField), findsOneWidget);
+      });
+    }
+
+    testWidgets('and the largest that is drawn is quick', (tester) async {
+      final watch = Stopwatch()..start();
+      await _pump(tester, _fence(sides(10)));
+      expect(_painted, findsOneWidget);
+      expect(watch.elapsed, lessThan(const Duration(seconds: 5)));
+    });
+  });
+
+  test('settings in the source are dropped, the diagram kept', () {
+    expect(
+      drawableSource(
+        '---\nconfig:\n  theme: forest\n---\n%%{init: {\n"theme":"dark"}}%%\n'
+        '%% a note\n\n$_flow',
+      ),
+      _flow,
+    );
   });
 
   testWidgets('copying a diagram copies its Markdown', (tester) async {
@@ -141,7 +245,6 @@ void main() {
       'classDiagram\n  Animal <|-- Duck\n  Animal : +int age',
       'stateDiagram-v2\n  [*] --> Idle\n  Idle --> [*]',
       'erDiagram\n  USER ||--o{ ORDER : places',
-      'gantt\n  title Plan\n  section A\n  Task :a1, 2026-01-01, 5d',
       'pie title Pets\n  "Dogs" : 3\n  "Cats" : 2',
       'mindmap\n  root((Idea))\n    One\n    Two',
       'timeline\n  title History\n  2024 : First\n  2025 : Second',

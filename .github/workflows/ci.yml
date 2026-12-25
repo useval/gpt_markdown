@@ -41,3 +41,24 @@ jobs:
         # 160 is a perfect score. Anything less is a regression: a missing
         # dartdoc, a stale dependency, a packaging mistake.
         run: ./scripts/score.sh 160
+
+  # Its own job, and not part of scripts/check.sh: publish.yml runs that script,
+  # and a bad release of an add-on's dependency must not hold up gpt_markdown.
+  mermaid-addon:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: packages/gpt_markdown_mermaid
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: flutter analyze --fatal-infos --fatal-warnings
+      - run: flutter test

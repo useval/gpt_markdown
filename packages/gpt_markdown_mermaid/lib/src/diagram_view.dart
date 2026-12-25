@@ -1,0 +1,95 @@
+import 'dart:math' as math;
+
+import 'package:flutter/widgets.dart';
+import 'package:mermaid_core/mermaid_core.dart' as core;
+import 'package:mermaid_flutter/mermaid_flutter.dart';
+
+/// Every text in [scene], in paint order.
+List<String> sceneText(core.RenderScene scene) {
+  final out = <String>[];
+  void walk(List<core.SceneNode> nodes) {
+    for (final node in nodes) {
+      switch (node) {
+        case core.SceneGroup(:final children):
+          walk(children);
+        case core.SceneText(:final text) when text.trim().isNotEmpty:
+          out.add(text.replaceAll('\n', ' ').trim());
+        default:
+      }
+    }
+  }
+
+  walk(scene.nodes);
+  return out;
+}
+
+/// Paints [scene] at its own size, or smaller to fit the width it is given.
+///
+/// A render object rather than a `LayoutBuilder` in a `FittedBox`, because a
+/// chat bubble often sizes itself with `IntrinsicWidth`, which a
+/// `LayoutBuilder` does not support.
+class DiagramView extends LeafRenderObjectWidget {
+  const DiagramView({super.key, required this.scene});
+
+  final core.RenderScene scene;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => RenderDiagram(scene);
+
+  @override
+  void updateRenderObject(BuildContext context, RenderDiagram renderObject) =>
+      renderObject.scene = scene;
+}
+
+class RenderDiagram extends RenderBox {
+  RenderDiagram(this._scene);
+
+  core.RenderScene get scene => _scene;
+  core.RenderScene _scene;
+  set scene(core.RenderScene value) {
+    if (identical(value, _scene)) return;
+    _scene = value;
+    markNeedsLayout();
+  }
+
+  Size get _natural => Size(_scene.size.width, _scene.size.height);
+
+  @override
+  double computeMinIntrinsicWidth(double height) => 0;
+
+  @override
+  double computeMaxIntrinsicWidth(double height) => _natural.width;
+
+  @override
+  double computeMinIntrinsicHeight(double width) =>
+      _natural.height * math.min(1, width / _natural.width);
+
+  @override
+  double computeMaxIntrinsicHeight(double width) =>
+      computeMinIntrinsicHeight(width);
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) =>
+      constraints.constrainSizeAndAttemptToPreserveAspectRatio(_natural);
+
+  @override
+  void performLayout() => size = computeDryLayout(constraints);
+
+  @override
+  bool hitTestSelf(Offset position) => true;
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    final scale = math.min(
+      1.0,
+      math.min(size.width / _natural.width, size.height / _natural.height),
+    );
+    if (scale <= 0) return;
+    final canvas = context.canvas
+      ..save()
+      ..translate(offset.dx, offset.dy)
+      ..scale(scale);
+    ScenePainter(_scene).paint(canvas, _natural);
+    canvas.restore();
+  }
+}

@@ -17,7 +17,8 @@ dependencies:
   flutter:
     sdk: flutter
   gpt_markdown: ^1.4.2
-  # Still before 1.0, so a minor release may break: pinned to one minor.
+  # Still before 1.0, so a minor release may break: each is held to one minor.
+  mermaid_core: ^0.8.0
   mermaid_flutter: ^0.8.0
 
 dev_dependencies:
