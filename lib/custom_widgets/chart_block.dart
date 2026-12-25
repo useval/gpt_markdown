@@ -29,6 +29,10 @@ import 'selectable_adapter.dart';
 /// `type` is `bar`, `line` or `pie`. A chart with one series can give
 /// `"values"` in place of `"series"`. A chart that is still streaming, or
 /// that cannot be read, is shown as a code block.
+///
+/// `null` in `values` is a gap in a bar or line chart; a pie refuses it. Keys
+/// not named here are ignored, and `series` wins over `values`. A pie with more
+/// than eight slices is drawn as bars.
 const MarkdownBlockComponent chartBlock = MarkdownBlockComponent(
   syntax: FencedBlockSyntax(type: 'chart', opening: '```chart', closing: '```'),
   builder: _buildChart,
@@ -57,13 +61,17 @@ enum _ChartType { bar, line, pie }
 class _Series {
   const _Series(this.name, this.values);
   final String name;
-  final List<double> values;
+
+  /// Null where the chart has a gap.
+  final List<double?> values;
 }
 
 /// A chart that has passed every check, so drawing it cannot fail.
 class _Chart {
   const _Chart(this.type, this.title, this.labels, this.series);
 
+  /// Well above the largest chart the limits below allow.
+  static const _maxSource = 40000;
   static const _maxLabels = 200;
   static const _maxSeries = 8;
 
@@ -74,10 +82,13 @@ class _Chart {
 
   /// The chart in [source], or null when it is not one that can be drawn.
   static _Chart? tryParse(String source) {
+    if (source.length > _maxSource) return null;
     final Object? json;
     try {
       json = jsonDecode(source);
-    } on FormatException {
+    } catch (_) {
+      // Not only FormatException: very deep nesting overflows the stack, which
+      // each platform reports with an error of its own.
       return null;
     }
     if (json is! Map<String, Object?>) return null;
@@ -90,7 +101,7 @@ class _Chart {
     final labels = <String>[];
     for (final label in rawLabels) {
       if (label is! String && label is! num) return null;
-      labels.add('$label');
+      labels.add(_clean('$label'));
     }
 
     final rawSeries =
@@ -107,23 +118,30 @@ class _Chart {
       final values = item['values'];
       if (name != null && name is! String) return null;
       if (values is! List || values.length != labels.length) return null;
-      final numbers = <double>[];
+      final numbers = <double?>[];
       for (final value in values) {
+        if (value == null) {
+          numbers.add(null);
+          continue;
+        }
         // Past this, sums and axis steps stop being finite or exact.
         if (value is! num || !(value.abs() < 1e15)) return null;
         numbers.add(value.toDouble());
       }
-      series.add(_Series(name is String ? name : '', numbers));
+      series.add(_Series(name is String ? _clean(name) : '', numbers));
     }
+
+    if (series.every((s) => s.values.every((v) => v == null))) return null;
 
     if (type == _ChartType.pie) {
       final values = series.first.values;
-      if (series.length != 1 || values.any((v) => v < 0)) return null;
+      if (series.length != 1) return null;
+      if (values.any((v) => v == null || v < 0)) return null;
       if (values.every((v) => v == 0)) return null;
       // More slices than there are distinct colours read better as bars.
       if (values.length > _maxSeries) type = _ChartType.bar;
     }
-    return _Chart(type, title is String ? title : '', labels, series);
+    return _Chart(type, title is String ? _clean(title) : '', labels, series);
   }
 
   /// What a screen reader says: the title, then the values.
@@ -139,7 +157,8 @@ class _Chart {
       final count = math.min(left, labels.length);
       out.write(
         [
-          for (var i = 0; i < count; i++) '${labels[i]} ${_plain(s.values[i])}',
+          for (var i = 0; i < count; i++)
+            if (s.values[i] case final value?) '${labels[i]} ${_plain(value)}',
         ].join(', '),
       );
       left -= count;
@@ -278,7 +297,7 @@ class _ChartView extends StatelessWidget {
 
   /// A pie's legend carries its numbers, so no slice needs a label inside.
   List<String> _slices() {
-    final values = chart.series.first.values;
+    final values = chart.series.first.values.nonNulls.toList();
     final total = values.fold(0.0, (sum, v) => sum + v);
     return [
       for (var i = 0; i < values.length; i++)
@@ -332,7 +351,7 @@ class _ChartPainter extends CustomPainter {
   }
 
   void _paintPie(Canvas canvas, Size size) {
-    final values = chart.series.first.values;
+    final values = chart.series.first.values.nonNulls.toList();
     final total = values.fold(0.0, (sum, v) => sum + v);
     final radius = size.shortestSide / 2;
     final rect = Rect.fromCircle(
@@ -358,7 +377,7 @@ class _ChartPainter extends CustomPainter {
   void _paintAxes(Canvas canvas, Size size) {
     final bars = chart.type == _ChartType.bar;
     final axis = _Axis.around([
-      for (final s in chart.series) ...s.values,
+      for (final s in chart.series) ...s.values.nonNulls,
       // A bar's length is its value, so bars always start from zero.
       if (bars) 0,
     ]);
@@ -409,15 +428,17 @@ class _ChartPainter extends CustomPainter {
     final slot = math.min(26.0, band * 0.75 / count);
     final width = slot > 4 ? slot - 2 : slot;
     final zero = y(0);
-    final values = <TextPainter>[
+    final values = <TextPainter?>[
       if (count == 1)
-        for (final value in chart.series.first.values) _text(_short(value)),
+        for (final value in chart.series.first.values)
+          value == null ? null : _text(_short(value)),
     ];
-    final showValues = values.every((t) => t.width <= band - 4);
+    final showValues = values.nonNulls.every((t) => t.width <= band - 4);
     for (var s = 0; s < count; s++) {
       final paint = Paint()..color = colors[s];
       for (var i = 0; i < chart.labels.length; i++) {
         final value = chart.series[s].values[i];
+        if (value == null) continue;
         final center =
             plot.left + band * (i + 0.5) + slot * (s - (count - 1) / 2);
         final top = math.min(y(value), zero);
@@ -438,15 +459,14 @@ class _ChartPainter extends CustomPainter {
         );
         // A value below zero is left to the axis: its label would sit on the
         // category names.
-        if (count == 1 && showValues && value >= 0) {
-          values[i].paint(
-            canvas,
-            Offset(center - values[i].width / 2, top - values[i].height),
-          );
-        }
+        final label = count == 1 && showValues && value >= 0 ? values[i] : null;
+        label?.paint(
+          canvas,
+          Offset(center - label.width / 2, top - label.height),
+        );
       }
     }
-    for (final value in values) {
+    for (final value in values.nonNulls) {
       value.dispose();
     }
   }
@@ -459,12 +479,25 @@ class _ChartPainter extends CustomPainter {
   ) {
     for (var s = 0; s < chart.series.length; s++) {
       final values = chart.series[s].values;
-      final points = [
-        for (var i = 0; i < values.length; i++)
-          Offset(plot.left + band * (i + 0.5), y(values[i])),
-      ];
+      final color = Paint()..color = colors[s];
+      final path = Path();
+      for (var i = 0; i < values.length; i++) {
+        final value = values[i];
+        if (value == null) continue;
+        final point = Offset(plot.left + band * (i + 0.5), y(value));
+        final starts = i == 0 || values[i - 1] == null;
+        final ends = i == values.length - 1 || values[i + 1] == null;
+        starts
+            ? path.moveTo(point.dx, point.dy)
+            : path.lineTo(point.dx, point.dy);
+        // Crowded points go without dots, except one between two gaps, which
+        // has no line to show it.
+        if (band >= 16 || (starts && ends)) {
+          canvas.drawCircle(point, 3.5, color);
+        }
+      }
       canvas.drawPath(
-        Path()..addPolygon(points, false),
+        path,
         Paint()
           ..color = colors[s]
           ..style = PaintingStyle.stroke
@@ -472,11 +505,6 @@ class _ChartPainter extends CustomPainter {
           ..strokeCap = StrokeCap.round
           ..strokeJoin = StrokeJoin.round,
       );
-      if (band < 16) continue;
-      final dot = Paint()..color = colors[s];
-      for (final point in points) {
-        canvas.drawCircle(point, 3.5, dot);
-      }
     }
   }
 
@@ -532,10 +560,11 @@ class _Axis {
   factory _Axis.around(List<double> values) {
     var low = values.reduce(math.min);
     var high = values.reduce(math.max);
-    if (high - low < math.max(high.abs(), low.abs()) * 1e-9 || high == low) {
+    final size = math.max(high.abs(), low.abs());
+    if (high - low <= math.max(size * 1e-9, _tiny)) {
       // One flat value: give it room on both sides.
-      final room = high == 0 ? 1.0 : high.abs() / 2;
-      low -= low == 0 ? 0 : room;
+      final room = size <= _tiny ? 1.0 : size / 2;
+      if (low.abs() > _tiny) low -= room;
       high += room;
     }
     final rough = (high - low) / 4;
@@ -556,6 +585,10 @@ class _Axis {
       step,
     );
   }
+
+  /// Differences below this are drawn as none: no axis label could show them,
+  /// and a step this small can round to zero.
+  static const _tiny = 1e-9;
 
   final double min;
   final double max;
@@ -581,6 +614,12 @@ class _Axis {
   >= 1e4 => (1e3, 'K'),
   _ => (1, ''),
 };
+
+/// [text] with broken emoji halves replaced, which Flutter refuses to draw.
+String _clean(String text) => String.fromCharCodes([
+  for (final rune in text.runes)
+    rune >= 0xD800 && rune <= 0xDFFF ? 0xFFFD : rune,
+]);
 
 /// [value] as it was written: no trailing `.0`.
 String _plain(double value) =>

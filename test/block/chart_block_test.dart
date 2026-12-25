@@ -6,6 +6,8 @@ import 'package:gpt_markdown/custom_widgets/selectable_adapter.dart';
 import 'package:gpt_markdown/gpt_markdown.dart';
 import 'package:material_ui/material_ui.dart';
 
+typedef Json = Map<String, Object?>;
+
 const _bar = {
   'type': 'bar',
   'title': 'Sales',
@@ -268,6 +270,131 @@ void main() {
     await _pump(tester, _fence(_bar), register: false);
     expect(_canvas, findsNothing);
     expect(tester.widget<CodeField>(find.byType(CodeField)).name, 'chart');
+  });
+
+  testWidgets('input made to break the parser stays a code block', (
+    tester,
+  ) async {
+    for (final body in [
+      '[' * 20000,
+      '{"type":"bar","labels":${'[' * 15000}${']' * 15000}}',
+      '{"type":"bar","labels":["a"],"values":[1],"x":"${'y' * 40000}"}',
+    ]) {
+      await _pump(
+        tester,
+        '```chart\n$body\n```',
+        codeBuilder: (context, name, code, closed) => const Text('code'),
+      );
+      expect(find.text('code'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets('tiny and nearly equal values are drawn flat', (tester) async {
+    for (final type in ['bar', 'line']) {
+      for (final values in [
+        [1e-323, 0, 0],
+        [1e-323, 2e-323, 0],
+        [-1e-323, 1e-200, 0],
+        [1e-10, 2e-10, 3e-10],
+        [1, 1 + 1e-15, 1],
+        [-5, -5, -5],
+      ]) {
+        await _pump(
+          tester,
+          _fence({
+            'type': type,
+            'labels': ['a', 'b', 'c'],
+            'values': values,
+          }),
+        );
+        expect(_canvas, findsOneWidget);
+        expect(tester.takeException(), isNull, reason: '$type $values');
+      }
+    }
+  });
+
+  testWidgets('half an emoji does not break the text', (tester) async {
+    await _pump(
+      tester,
+      '```chart\n{"type":"pie","title":"T\\ud83d","labels":["a\\ud83d","\\ude00b \u{1F600}"],'
+      '"series":[{"name":"n\\ud83d","values":[1,2]}]}\n```',
+    );
+    expect(_canvas, findsOneWidget);
+    expect(find.text('T\uFFFD'), findsOneWidget);
+    expect(
+      find.textContaining('\uFFFDb \u{1F600}', findRichText: true),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  group('the format', () {
+    List<Symbol> drawn(WidgetTester tester) {
+      final calls = <Symbol>[];
+      expect(
+        tester.renderObject(_canvas),
+        paints..everything((method, arguments) {
+          calls.add(method);
+          return true;
+        }),
+      );
+      return calls;
+    }
+
+    Json chart(String type, List<Object?> values) => {
+      'type': type,
+      'labels': [for (var i = 0; i < values.length; i++) 'l$i'],
+      'values': values,
+    };
+
+    testWidgets('null is a gap in a bar chart', (tester) async {
+      await _pump(tester, _fence(chart('bar', [1, null, 3])));
+      expect(drawn(tester).where((m) => m == #drawRRect), hasLength(2));
+    });
+
+    testWidgets('null is a gap in a line chart', (tester) async {
+      await _pump(tester, _fence(chart('line', [1, null, 3, 4])));
+      expect(drawn(tester).where((m) => m == #drawCircle), hasLength(3));
+      // Crowded points lose their dots, but not one alone between gaps.
+      await _pump(
+        tester,
+        _fence(
+          chart('line', [for (var i = 0; i < 100; i++) i, null, 5, null, 6, 7]),
+        ),
+      );
+      expect(drawn(tester).where((m) => m == #drawCircle), hasLength(1));
+    });
+
+    testWidgets('null is refused in a pie, and when nothing is left', (
+      tester,
+    ) async {
+      for (final refused in [
+        chart('pie', [1, null, 3]),
+        chart('bar', [null, null]),
+      ]) {
+        await _pump(tester, _fence(refused));
+        expect(_canvas, findsNothing);
+        expect(find.byType(CodeField), findsOneWidget);
+      }
+    });
+
+    testWidgets('unknown keys are ignored', (tester) async {
+      await _pump(tester, _fence({..._bar, 'stacked': true, 'x': null}));
+      expect(_canvas, findsOneWidget);
+    });
+
+    testWidgets('series wins over values', (tester) async {
+      await _pump(
+        tester,
+        _fence({
+          ..._bar,
+          'values': ['not', 'read'],
+        }),
+      );
+      expect(_canvas, findsOneWidget);
+      expect(drawn(tester).where((m) => m == #drawRRect), hasLength(6));
+    });
   });
 
   testWidgets('a bar is as long as its value', (tester) async {

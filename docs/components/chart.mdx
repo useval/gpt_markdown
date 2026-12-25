@@ -35,8 +35,13 @@ A ` ```chart ` fence holding one JSON object:
 | `values` | list of numbers | Short form of `series` for a chart with one |
 | `title` | string | Optional, shown above the chart |
 
-A pie takes one series with no negative numbers. With more than eight slices it
-is drawn as bars, because the colours stop being easy to tell apart.
+- **`null` in `values` is a gap** in a bar or line chart. A pie refuses it.
+- **Other keys are ignored**, so a chart written for a later version still draws.
+- **`series` wins** when `values` is given as well.
+- **A pie** takes one series with no negative numbers. With more than eight
+  slices it is drawn as bars, because the colours stop being easy to tell apart.
+
+A chart longer than 40,000 characters is shown as code.
 
 ## Streaming and errors
 
