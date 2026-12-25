@@ -29,9 +29,10 @@ It is still before 1.0, so the wrapper may change.
 
 ## What to know
 
-- **Captions are not passed on.** `a2ui_flutter` draws a `Text` with the
-  `caption` variant itself. Every other `Text` reaches your builder, a button's
-  label included.
+- **Only body text reaches your builder.** `a2ui_flutter` draws a `Text` with a
+  `caption` or `h1` to `h5` variant itself, with simple Markdown. A `Text` with
+  no variant, or `body`, goes to the builder, a button's label included. A
+  heading written in Markdown (`## Report`) inside body text works too.
 - **Your options apply as usual.** Pass `styleSheet`, `onLinkTap`,
   `blockComponents` and the rest to the `GptMarkdown` in the builder. Keep lists
   such as `blockComponents` in a `const` or a field, not built inside the
