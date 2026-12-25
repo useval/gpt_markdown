@@ -1,11 +1,5 @@
 ## Unreleased
 
-### Added
-
-* Bar, line and pie charts from a ` ```chart ` fence holding a small JSON
-  object. Turn them on with `blockComponents: const [chartBlock]`. Without it,
-  the fence stays a code block, as before.
-
 ### Fixed
 
 * `SelectableAdapter` copies its current `selectedText` after the widget
