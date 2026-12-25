@@ -23,8 +23,11 @@ List<String> sceneText(core.RenderScene scene) {
   return out;
 }
 
-/// The most dashes a diagram is drawn with. An ordinary one has a few hundred.
-const _maxDashes = 20000;
+/// The most dashes a diagram is drawn with, by the estimate below, which counts
+/// a line about twice. Dotted links use 2-pixel dashes, so a hundred of them
+/// come to about 110,000. That took a quarter of a second to paint in a release
+/// web build, once.
+const _maxDashes = 120000;
 
 /// Whether painting [scene] is a bounded amount of work.
 ///
@@ -110,6 +113,11 @@ class RenderDiagram extends RenderBox {
 
   @override
   void performLayout() => size = computeDryLayout(constraints);
+
+  /// Painting a large diagram is slow, so it is not repeated when only the text
+  /// around it changes.
+  @override
+  bool get isRepaintBoundary => true;
 
   @override
   bool hitTestSelf(Offset position) => true;

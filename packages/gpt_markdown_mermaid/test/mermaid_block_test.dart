@@ -231,6 +231,25 @@ void main() {
       });
     }
 
+    testWidgets('and so are the largest diagrams with dashed links', (
+      tester,
+    ) async {
+      String links(String head, int count, String Function(int) link) =>
+          '$head\n${[for (var i = 0; i < count; i++) link(i)].join('\n')}';
+      for (final source in [
+        links('classDiagram', 40, (i) => 'A${i % 12} ..> B${i % 17}'),
+        links('flowchart TD', 98, (i) => 'A${i % 25} -.-> B${i % 31}'),
+        links(
+          'sequenceDiagram',
+          95,
+          (i) => 'P${i % 12}-->>P${(i * 5 + 1) % 12}: ok',
+        ),
+      ]) {
+        await _pump(tester, _fence(source));
+        expect(_painted, findsOneWidget, reason: source);
+      }
+    });
+
     test('ordinary dashes on an enormous line', () {
       core.RenderScene scene(double width) => core.RenderScene(
         size: core.Size(width, 10),

@@ -23,7 +23,8 @@ git graph.
 - **Limits.** Layout runs on the UI thread, so a diagram that could stall the
   app stays a code block too: more than 100 lines, 100 links or 10,000
   characters, or a mind map over 40 lines. `a & b --> c & d` counts as four
-  links. Other Mermaid types, Gantt charts among them, are always shown as code.
+  links. So does one whose dashed lines are cut into a very large number of
+  dashes, such as by a tiny `stroke-dasharray`. Other Mermaid types, Gantt charts among them, are always shown as code.
 - **Size.** A diagram wider than the reply shrinks to fit. On a phone, ask your
   model for top-to-bottom flowcharts: a long left-to-right one gets too small to
   read.
