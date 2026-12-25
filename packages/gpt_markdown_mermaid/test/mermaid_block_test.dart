@@ -6,6 +6,7 @@ import 'package:gpt_markdown_mermaid/gpt_markdown_mermaid.dart';
 import 'package:gpt_markdown_mermaid/src/diagram_view.dart';
 import 'package:gpt_markdown_mermaid/src/drawable_source.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mermaid_core/mermaid_core.dart' as core;
 
 const _flow = 'flowchart TD\n  A[Start] --> B{Works?}\n  B -->|yes| C[Ship]';
 String _fence(String body) => '```mermaid\n$body\n```';
@@ -210,6 +211,66 @@ void main() {
         expect(find.byType(CodeField), findsOneWidget);
       });
     }
+
+    const line = 'flowchart TD\n A --> B\n';
+    final endless = {
+      'a tiny dash on a link': '$line linkStyle 0 stroke-dasharray:0.0000001',
+      'a small dash on a link': '$line linkStyle 0 stroke-dasharray:0.00001',
+      'a tiny dash on a node':
+          '$line classDef x stroke-dasharray:0.00001\n class A x',
+      'a tiny dash among zeros':
+          '$line linkStyle 0 stroke-dasharray:0 0.0000001',
+    };
+    for (final MapEntry(key: name, value: source) in endless.entries) {
+      testWidgets(name, (tester) async {
+        // The text is fine; only the finished drawing shows the work.
+        expect(drawableSource(source), isNotNull);
+        await _pump(tester, _fence(source));
+        expect(_painted, findsNothing);
+        expect(find.byType(CodeField), findsOneWidget);
+      });
+    }
+
+    test('ordinary dashes on an enormous line', () {
+      core.RenderScene scene(double width) => core.RenderScene(
+        size: core.Size(width, 10),
+        nodes: [
+          core.SceneShape(
+            geometry: core.RectGeometry(core.Rect.fromLTWH(0, 0, width, 10)),
+            stroke: const core.SceneStroke(
+              color: core.Color(0xff000000),
+              width: 1,
+              dash: [5, 5],
+            ),
+          ),
+        ],
+      );
+      expect(isPaintable(scene(500)), isTrue);
+      expect(isPaintable(scene(1e9)), isFalse);
+      expect(isPaintable(scene(double.infinity)), isFalse);
+      expect(isPaintable(scene(double.nan)), isFalse);
+    });
+
+    testWidgets('but ordinary dashes are drawn', (tester) async {
+      await _pump(
+        tester,
+        _fence(
+          'flowchart TD\n A -.-> B\n B --> C\n'
+          ' linkStyle 1 stroke-dasharray:5 5\n style A stroke-dasharray:0',
+        ),
+      );
+      expect(_painted, findsOneWidget);
+    });
+
+    test('a directive hidden inside another does not get through', () {
+      const init = '{init: {"flowchart": {"nodeSpacing": 1}}}%%';
+      expect(drawableSource('%%%%{x}%%$init\n$_flow'), _flow);
+      var nested = '%%$init';
+      for (var i = 0; i < 6; i++) {
+        nested = '%${nested.substring(0, 1)}%%{x}%%${nested.substring(2)}';
+      }
+      expect(drawableSource('$nested\n$_flow') ?? '', isNot(contains('%%{')));
+    });
 
     testWidgets('and the largest that is drawn is quick', (tester) async {
       final watch = Stopwatch()..start();

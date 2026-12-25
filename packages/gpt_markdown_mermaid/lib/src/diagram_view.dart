@@ -23,6 +23,42 @@ List<String> sceneText(core.RenderScene scene) {
   return out;
 }
 
+/// The most dashes a diagram is drawn with. An ordinary one has a few hundred.
+const _maxDashes = 20000;
+
+/// Whether painting [scene] is a bounded amount of work.
+///
+/// Every dash is cut out of its line one by one while painting. A tiny
+/// `stroke-dasharray`, or ordinary dashes on a line stretched by a huge font,
+/// makes that endless, and painting cannot be interrupted or caught.
+bool isPaintable(core.RenderScene scene) {
+  if (!scene.size.width.isFinite || !scene.size.height.isFinite) return false;
+  var dashes = 0.0;
+  void walk(List<core.SceneNode> nodes) {
+    for (final node in nodes) {
+      switch (node) {
+        case core.SceneGroup(:final children):
+          walk(children);
+        case core.SceneShape(:final geometry, stroke: final stroke?):
+          final pattern = [
+            for (final dash in stroke.dash ?? const <double>[])
+              if (dash > 0) dash,
+          ];
+          if (pattern.isEmpty) continue;
+          final bounds = core.geometryBounds(geometry);
+          final length = 2 * (bounds.width + bounds.height);
+          final period = pattern.reduce((a, b) => a + b);
+          dashes += length / period * pattern.length;
+        default:
+      }
+    }
+  }
+
+  walk(scene.nodes);
+  // Written so that NaN is refused too.
+  return dashes <= _maxDashes;
+}
+
 /// Paints [scene] at its own size, or smaller to fit the width it is given.
 ///
 /// A render object rather than a `LayoutBuilder` in a `FittedBox`, because a

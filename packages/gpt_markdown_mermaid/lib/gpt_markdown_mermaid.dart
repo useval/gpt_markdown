@@ -65,7 +65,7 @@ class _MermaidBlockState extends State<_MermaidBlock> {
         measurer: const FlutterTextMeasurer(),
         theme: dark ? core.MermaidTheme.darkTheme : null,
       ).render(source);
-      if (scene.size.width > 0 && scene.size.height > 0) {
+      if (scene.size.width > 0 && scene.size.height > 0 && isPaintable(scene)) {
         // Without a background the diagram sits on the reply's own surface.
         _scene = core.RenderScene(size: scene.size, nodes: scene.nodes);
       }

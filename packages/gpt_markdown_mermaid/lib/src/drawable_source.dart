@@ -9,8 +9,9 @@ final _drawn = RegExp(
   r'|stateDiagram(?:-v2)?|erDiagram|pie|mindmap|timeline|gitGraph)\b',
 );
 
-// Layout runs on the UI thread, and the web has no other. These keep it under
-// about 150 ms on a desktop processor for every type above.
+// Layout runs on the UI thread, and the web has no other. Within these limits
+// it took under 150 ms on a desktop processor in release mode; a debug build is
+// several times slower, and so is a phone.
 const _maxLength = 10000;
 const _maxLines = 100;
 // Counted once for each time a link names it.
@@ -29,10 +30,13 @@ final _link = RegExp('[-=~.]{2,}');
 /// spacing, which are the app's to choose, and could undo the limits here.
 String? drawableSource(String body) {
   if (body.length > _maxLength) return null;
-  final source = body
-      .replaceAll('\r\n', '\n')
-      .replaceFirst(_frontMatter, '')
-      .replaceAll(_directive, '');
+  var source = body.replaceAll('\r\n', '\n').replaceFirst(_frontMatter, '');
+  // Removing one directive can leave another behind, joined from the text on
+  // either side of it. Nothing written in good faith needs a second pass.
+  for (var pass = 0; pass < 3; pass++) {
+    source = source.replaceAll(_directive, '');
+  }
+  if (_directive.hasMatch(source)) return null;
   final lines = [
     for (final line in source.split('\n'))
       if (line.trim() case final text
