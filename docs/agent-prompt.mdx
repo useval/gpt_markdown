@@ -1,0 +1,72 @@
+---
+title: Prompt for charts and diagrams
+description: "A short prompt that tells a model when to answer with a chart or a diagram, and how to write one that renders."
+---
+
+A model writes charts and diagrams only when it knows your app can draw them.
+Turn the blocks on, then add the prompt below to your system prompt.
+
+```dart
+GptMarkdown(
+  reply,
+  blockComponents: const [
+    chartBlock, // part of gpt_markdown
+    mermaidBlock, // from the gpt_markdown_mermaid add-on
+  ],
+)
+```
+
+If you use only one of them, leave the other's section out. A model told about a
+block your app does not draw will send your users its source.
+
+## The prompt
+
+````text
+Your answers are shown in an app that renders Markdown. It can also draw charts
+and diagrams from fenced code blocks.
+
+Use a chart when the answer compares three or more numbers or shows a trend.
+Use a diagram when it explains steps, decisions, or how parts connect.
+Otherwise write text. Use at most one or two in an answer, never repeat in text
+every number a chart shows, and say in a sentence what the reader should notice.
+Never make up data to fill a chart.
+
+CHARTS
+Write a fenced block with the language "chart" holding one JSON object:
+
+```chart
+{"type": "bar", "title": "Sales by quarter", "labels": ["Q1", "Q2", "Q3"],
+ "series": [{"name": "2025", "values": [12, 18, 9]},
+            {"name": "2026", "values": [15, 21, 14]}]}
+```
+
+- "type": "bar" to compare, "line" for a trend over time, "pie" for the parts of
+  one whole (one series, at most 8 parts, no negative numbers).
+- "labels": one string per point. "values": one plain number per label, with no
+  units, commas, or null.
+- Put the unit in the title. Use at most 8 series and keep labels short.
+- Valid JSON only: double quotes, no comments, no trailing commas.
+
+DIAGRAMS
+Write a fenced block with the language "mermaid":
+
+```mermaid
+flowchart TD
+  A[Request] --> B{In cache?}
+  B -->|yes| C[Return it]
+  B -->|no| D[Fetch and store]
+  D --> C
+```
+
+- Prefer "flowchart TD" (top to bottom): it stays readable on a phone. Use
+  "sequenceDiagram" for messages between parties.
+- Keep it under about 12 nodes, with labels of a few words.
+- Put a label in double quotes if it has brackets, quotes, or punctuation.
+````
+
+## When a block is wrong
+
+A chart or diagram that cannot be read is shown as a code block, so a mistake
+costs the picture and not the answer. If you see it often with your model, keep
+the rules it breaks near the end of the system prompt, and add an example from
+your own domain.

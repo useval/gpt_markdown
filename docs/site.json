@@ -106,6 +106,10 @@
           "page": "streaming"
         },
         {
+          "label": "Prompt for charts and diagrams",
+          "page": "agent-prompt"
+        },
+        {
           "label": "Customization",
           "page": "customization"
         },
