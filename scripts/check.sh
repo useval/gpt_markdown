@@ -27,8 +27,12 @@ done
 # shows; the widgetbook is the catalogue used to inspect components;
 # example_ai_chat is the streaming harness. Each is a separate package and is
 # resolved and analysed in its own context — the root `analysis_options.yaml`
-# excludes them for exactly that reason.
-PACKAGES=("." "example" "example_ai_chat" "widgetbook")
+# excludes them for exactly that reason. Add-ons under packages/ are published
+# on their own and tested here against the gpt_markdown next to them.
+PACKAGES=(
+  "." "example" "example_ai_chat" "widgetbook"
+  "packages/gpt_markdown_mermaid"
+)
 
 step() { printf '\n\033[1m▸ %s\033[0m\n' "$1"; }
 

@@ -1,0 +1,5 @@
+# In this repository the add-on is built and tested against the gpt_markdown
+# next to it. Pub ignores this file for anyone who depends on the package.
+dependency_overrides:
+  gpt_markdown:
+    path: ../..

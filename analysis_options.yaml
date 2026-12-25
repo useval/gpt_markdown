@@ -14,5 +14,6 @@ analyzer:
     - example/**
     - example_ai_chat/**
     - widgetbook/**
+    - packages/**
     - demo/**
     - build/**

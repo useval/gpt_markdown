@@ -15,6 +15,9 @@ scripts/
 tool/
 .github/
 
+# Add-on packages are published on their own.
+packages/
+
 # Website and local workspace surfaces are published independently.
 # The package README links to the source documentation on GitHub.
 website/

@@ -1,0 +1,33 @@
+name: gpt_markdown_mermaid
+description: "Draws Mermaid diagrams in gpt_markdown: flowcharts, sequence diagrams and more from a mermaid code fence, natively, with no WebView."
+version: 0.1.0-dev.1
+homepage: https://useval.ai/gpt-markdown
+repository: https://github.com/useval/gpt_markdown/tree/main/packages/gpt_markdown_mermaid
+issue_tracker: https://github.com/useval/gpt_markdown/issues
+
+# Remove to publish. The workflow in this repository publishes gpt_markdown
+# only.
+publish_to: none
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  gpt_markdown: ^1.4.2
+  # Still before 1.0, so a minor release may break: pinned to one minor.
+  mermaid_flutter: ^0.8.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  material_ui: ^1.2.0
+
+topics:
+  - markdown
+  - mermaid
+  - diagram
+  - chatgpt

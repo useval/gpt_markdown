@@ -23,6 +23,12 @@ updates:
       interval: monthly
     labels: [dependencies]
 
+  - package-ecosystem: pub
+    directory: /packages/gpt_markdown_mermaid
+    schedule:
+      interval: weekly
+    labels: [dependencies]
+
   # The actions themselves go stale too, and a deprecated runner image or
   # action version breaks CI without touching the package.
   - package-ecosystem: github-actions
