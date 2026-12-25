@@ -11,7 +11,7 @@ import 'chat_page.dart';
 /// ```
 /// flutter run -d macos \
 ///   --dart-define=OPENAI_API_KEY=sk-... \
-///   --dart-define=OPENAI_MODEL=gpt-4o-mini
+///   --dart-define=OPENAI_MODEL=gpt-6-luna
 /// ```
 void main() => runApp(const AiChatApp());
 

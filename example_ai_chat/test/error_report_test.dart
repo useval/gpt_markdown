@@ -7,7 +7,7 @@ import 'package:gpt_markdown_ai_chat/error_report.dart';
 const _config = ChatConfig(
   baseUrl: 'http://localhost:8787/v1',
   apiKey: 'secret-key-value',
-  model: 'gpt-4o-mini',
+  model: 'gpt-6-luna',
   systemPrompt: '',
 );
 
@@ -27,7 +27,7 @@ void main() {
 HTTP 401: Incorrect API key provided
 
 endpoint: http://localhost:8787/v1/chat/completions
-model:    gpt-4o-mini
+model:    gpt-6-luna
 auth:     bearer token set
 platform: macOS
 renderer: incremental=true fade=false''');

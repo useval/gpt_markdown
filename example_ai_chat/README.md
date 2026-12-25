@@ -48,7 +48,7 @@ keep it to a throwaway one:
 flutter run -d macos \
   --dart-define=OPENAI_BASE_URL=https://api.openai.com/v1 \
   --dart-define=OPENAI_API_KEY=sk-... \
-  --dart-define=OPENAI_MODEL=gpt-4o-mini
+  --dart-define=OPENAI_MODEL=gpt-6-luna
 ```
 
 Everything is also editable at runtime under the ⚙ settings button, with

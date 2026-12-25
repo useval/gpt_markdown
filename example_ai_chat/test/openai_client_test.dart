@@ -42,6 +42,36 @@ String _chunk(String content) =>
     })}';
 
 void main() {
+  test('sends only what every provider accepts', () async {
+    late final Map<String, Object?> sent;
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+    server.listen((request) async {
+      sent =
+          jsonDecode(await utf8.decoder.bind(request).join())
+              as Map<String, Object?>;
+      request.response.write('data: [DONE]\n\n');
+      await request.response.close();
+    });
+
+    await OpenAiClient()
+        .stream(
+          config: _configFor(server),
+          history: const [ChatMessage.user('hello')],
+        )
+        .drain<void>();
+
+    // Reasoning models refuse tools at their default effort, and some
+    // providers refuse a reasoning setting, so neither is sent.
+    expect(sent, {
+      'model': 'test-model',
+      'stream': true,
+      'messages': [
+        {'role': 'user', 'content': 'hello'},
+      ],
+    });
+  });
+
   test('yields content deltas and stops at [DONE]', () async {
     final server = await _sseServer([
       ': keep-alive',

@@ -16,7 +16,7 @@ void main() {
     const base = ChatConfig(
       baseUrl: 'https://api.openai.com/v1',
       apiKey: '',
-      model: 'gpt-4o-mini',
+      model: 'gpt-6-luna',
       systemPrompt: '',
     );
     expect(

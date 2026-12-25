@@ -18,7 +18,7 @@ import 'package:flutter/foundation.dart';
 /// flutter run -d macos \
 ///   --dart-define=OPENAI_BASE_URL=https://api.openai.com/v1 \
 ///   --dart-define=OPENAI_API_KEY=sk-... \
-///   --dart-define=OPENAI_MODEL=gpt-4o-mini
+///   --dart-define=OPENAI_MODEL=gpt-6-luna
 /// ```
 ///
 /// Whatever is set here is held in memory only — this harness never writes a
@@ -38,7 +38,7 @@ class ChatConfig {
       defaultValue: defaultProxyBaseUrl,
     ),
     apiKey: String.fromEnvironment('OPENAI_API_KEY'),
-    model: String.fromEnvironment('OPENAI_MODEL', defaultValue: 'gpt-4o-mini'),
+    model: String.fromEnvironment('OPENAI_MODEL', defaultValue: 'gpt-6-luna'),
     systemPrompt: defaultSystemPrompt,
   );
 
