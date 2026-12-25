@@ -43,7 +43,8 @@ Write a fenced block with the language "chart" holding one JSON object:
 - "type": "bar" to compare, "line" for a trend over time, "pie" for the parts of
   one whole (one series, at most 8 parts, no negative numbers).
 - "labels": one string per point. "values": one plain number per label, with no
-  units, commas, or null.
+  units or commas. In a bar or line chart, use null for a value you do not have.
+  A pie cannot have one.
 - Put the unit in the title. Use at most 8 series and keep labels short.
 - Valid JSON only: double quotes, no comments, no trailing commas.
 
@@ -58,6 +59,9 @@ flowchart TD
   D --> C
 ```
 
+- These types are drawn: flowchart, sequence, class, state, ER, pie, mindmap,
+  timeline, and gitGraph. Never write another type, such as gantt: the reader
+  would see its source.
 - Prefer "flowchart TD" (top to bottom): it stays readable on a phone. Use
   "sequenceDiagram" for messages between parties.
 - Keep it under about 12 nodes, with labels of a few words.
