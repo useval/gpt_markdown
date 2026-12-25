@@ -45,7 +45,9 @@ This package is BSD 3-Clause, like gpt_markdown. What it pulls in:
 | Recursive font, bundled by `mermaid_flutter` | SIL Open Font License 1.1 |
 | `elk`, the layout engine | MIT, except files translated from the Eclipse Layout Kernel, which are EPL-2.0 or GPL-3.0-or-later |
 
-EPL-2.0 asks an app that ships that code to say where its source can be found.
-The source is the [`elk` package](https://pub.dev/packages/elk). Its licence
-text is part of the page Flutter's `showLicensePage` builds. Check this against
-your own licence policy.
+So the dependencies are not all MIT. `mermaid_core` always includes `elk`, also
+when a diagram uses another layout. See `elk`'s
+[licence](https://pub.dev/packages/elk/license) and the headers of its
+[source files](https://github.com/orestesgaolin/mermaid). EPL-2.0 has terms for
+apps that ship the code, such as saying where its source can be found, so check
+them against your own licence policy.
