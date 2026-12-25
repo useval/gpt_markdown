@@ -923,6 +923,7 @@ class _Card extends StatelessWidget {
                         markdown,
                         inlinePatterns: _showcasePatterns(context),
                         inlineDirectives: _showcaseDirectives(context),
+                        blockComponents: const [chartBlock],
                         styleSheet: sheet(theme.colorScheme),
                         animation: streaming
                             ? GptMarkdownAnimation.fade

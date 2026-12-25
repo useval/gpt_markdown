@@ -587,6 +587,10 @@ MdDocument htmlTagsParser(String text) => Plusparse.parse(
   html: MarkdownHtml.defaults.extend({'sup': HtmlTagSyntax.inlineElement}),
 );
 
+/// Turning charts on, from `docs/components/chart.mdx`.
+Widget chartSnippet(String reply) =>
+    GptMarkdown(reply, blockComponents: const [chartBlock]);
+
 void main() {
   test('every snippet in docs/ compiles', () {
     expect(htmlTagsWidget('x'), isA<GptMarkdown>());
@@ -613,5 +617,6 @@ void main() {
     expect(readmeSnippets('text', StringBuffer()), hasLength(4));
     expect(readmeStyleSheet.codeBlock, isNotNull);
     expect(docsStyleSheet, isNotNull);
+    expect(chartSnippet('text'), isA<GptMarkdown>());
   });
 }

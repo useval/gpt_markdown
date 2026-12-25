@@ -189,6 +189,8 @@ GptMarkdown(
 
 Only known channel names are matched, longest-first. Patterns exclude link labels by default; unrecognized tokens such as `#2959` remain text.
 
+Pass `blockComponents: const [chartBlock]` to draw ` ```chart ` fences as bar, line and pie charts; see [charts](docs/components/chart.mdx).
+
 Use `blockComponents` for custom blocks and `inlineDirectives` for payloads the parser must leave untouched. See [custom components](docs/custom-components.mdx).
 
 **Upgrading?** Passing `components` or `inlineComponents`, even an empty list, selects the deprecated legacy parser. Replace them to use the new pipeline. See the [migration guide](docs/migration.mdx) and [changelog](CHANGELOG.md).

@@ -1,0 +1,68 @@
+---
+title: Chart
+description: "Bar, line and pie charts from a fenced block, drawn by the package with no extra dependency."
+---
+import { Code, TabItem, Tabs } from '@astrojs/starlight/components'
+import example from '../../tool/screenshots/components/chart.md?raw'
+
+<Tabs>
+<TabItem label="Preview">
+![A bar chart titled Revenue by quarter comparing 2025 and 2026 over four quarters, with a legend](../images/components/chart.png)
+</TabItem>
+<TabItem label="Markdown">
+<Code code={example} lang="markdown" />
+</TabItem>
+</Tabs>
+
+## Usage
+
+Charts are off until you register `chartBlock`, so an app that does not use
+them renders exactly as before:
+
+```dart
+GptMarkdown(reply, blockComponents: const [chartBlock])
+```
+
+## Syntax
+
+A ` ```chart ` fence holding one JSON object:
+
+| Key | Type | |
+|---|---|---|
+| `type` | `"bar"`, `"line"` or `"pie"` | Required |
+| `labels` | list of strings or numbers, up to 200 | Required: one per point, bar group or slice |
+| `series` | list of `{"name": …, "values": […]}`, up to 8 | One number per label |
+| `values` | list of numbers | Short form of `series` for a chart with one |
+| `title` | string | Optional, shown above the chart |
+
+A pie takes one series with no negative numbers. With more than eight slices it
+is drawn as bars, because the colours stop being easy to tell apart.
+
+## Streaming and errors
+
+A chart is drawn when its closing fence arrives. Until then, and whenever the
+JSON cannot be read, the block is shown as a code block. That goes through your
+`codeBuilder` and `CodeBlockStyle` like any other fence, so nothing in a reply
+is lost.
+
+`blockAnimation` gives a finished chart an entrance; see
+[Streaming](/docs/streaming/).
+
+## Appearance
+
+- **Size.** A chart fills the width it is given, up to 560 pixels, and shrinks
+  to fit a phone. When labels do not fit side by side, a line chart shows every
+  second or third one and a bar chart wraps or shortens them.
+- **Colours.** A chart with one series uses the theme's `primary`. Several
+  series, and pie slices, use a fixed set of eight colours chosen to stay
+  apart for colour-blind readers, with separate steps for light and dark.
+- **Text** follows the reply's `style` and the system text size.
+
+To draw charts your own way, register your own
+[`MarkdownBlockComponent`](/docs/custom-components/) for the same fence instead
+of `chartBlock`.
+
+## Copying and accessibility
+
+Selecting a chart inside a `SelectionArea` copies its Markdown. A screen reader
+hears the type, the title and the first 40 values.

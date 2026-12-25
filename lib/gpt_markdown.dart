@@ -13,6 +13,7 @@ export 'package:gpt_markdown/custom_widgets/markdown_config.dart';
 export 'package:gpt_markdown/custom_widgets/inline_code.dart';
 export 'package:gpt_markdown/custom_widgets/inline_tap.dart';
 export 'package:gpt_markdown/custom_widgets/html_tag.dart';
+export 'package:gpt_markdown/custom_widgets/chart_block.dart';
 
 // Reveal animation for streamed replies.
 export 'package:gpt_markdown/streaming/streaming_markdown.dart';

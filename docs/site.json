@@ -93,6 +93,10 @@
           "page": "components/table"
         },
         {
+          "label": "Chart",
+          "page": "components/chart"
+        },
+        {
           "label": "Image",
           "page": "components/image"
         }
