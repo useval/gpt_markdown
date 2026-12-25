@@ -1,0 +1,42 @@
+---
+title: Inside A2UI screens
+description: "Render the text of an A2UI screen with gpt_markdown: math, tables, code and your own blocks."
+---
+
+[A2UI](https://a2ui.org) lets an agent describe a screen, and
+[`a2ui_flutter`](https://pub.dev/packages/a2ui_flutter) draws it. Its `Text`
+component holds Markdown, and by default draws only simple Markdown: emphasis,
+headings, bullets. To draw all of it with gpt_markdown, wrap the surface in
+`A2uiMarkdown`:
+
+```dart
+import 'package:a2ui_flutter/a2ui_flutter.dart';
+import 'package:a2ui_flutter/basic_catalog.dart' show A2uiMarkdown;
+import 'package:gpt_markdown/gpt_markdown.dart';
+
+A2uiMarkdown(
+  builder: (context, markdown, style) => GptMarkdown(markdown, style: style),
+  child: A2uiSurface(surface: surface),
+)
+```
+
+Tables, LaTeX, highlighted code, links and images now work in every body `Text`
+of the screen. gpt_markdown needs no other setup, and neither package depends on
+the other.
+
+This was checked with `a2ui_flutter` 0.8.0, which needs Flutter 3.47 or newer.
+It is still before 1.0, so the wrapper may change.
+
+## What to know
+
+- **Captions are not passed on.** `a2ui_flutter` draws a `Text` with the
+  `caption` variant itself. Every other `Text` reaches your builder, a button's
+  label included.
+- **Your options apply as usual.** Pass `styleSheet`, `onLinkTap`,
+  `blockComponents` and the rest to the `GptMarkdown` in the builder. Keep lists
+  such as `blockComponents` in a `const` or a field, not built inside the
+  builder; see [custom components](/docs/custom-components/#cache-the-list).
+- **Leave the reveal animation off.** An A2UI screen arrives as components, not
+  as a stream of characters, so the default `animation` (none) is the right one.
+- **Math with dollar signs** needs `useDollarSignsForLatex: true`, as anywhere
+  else.

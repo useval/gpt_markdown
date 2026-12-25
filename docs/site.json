@@ -120,6 +120,10 @@
         {
           "label": "Testing",
           "page": "testing"
+        },
+        {
+          "label": "Inside A2UI screens",
+          "page": "a2ui"
         }
       ]
     },
