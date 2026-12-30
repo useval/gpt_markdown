@@ -125,7 +125,7 @@ the regex pipeline at parsing, and parsing is 0.1–0.5% of cold first paint, so
 it does not move any row. Confirmed by stage split: parse 0.1–0.5%, span build
 2.4–6%, widget build + layout + paint 93–98%.
 
-That is the whole lesson of this table. The cost was never the parser and never
+That is the whole point of this table. The cost was never the parser and never
 the spans — it was that every block construct became a `WidgetSpan` holding a
 nested `Text.rich`. A placeholder forces the paragraph to lay the child out as
 its own `RenderBox` before it can shape a line, and the nested `Text.rich` is a
