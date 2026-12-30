@@ -373,7 +373,8 @@ class _BlockParser {
             i += 1;
             break;
           }
-          if (_startsBlock(lines, i, interrupting: true)) {
+          if (_startsBlock(lines, i, interrupting: true) ||
+              _tableInterrupts(lines, i)) {
             break;
           }
         }
@@ -1247,6 +1248,20 @@ class _BlockParser {
     // 1, 2, 3 — the order the references point at them.
     footnotes.sort((a, b) => a.number.compareTo(b.number));
     return (footnotes: footnotes, next: next);
+  }
+
+  /// Whether the line at [i], inside a paragraph, is the header row of a pipe
+  /// table: a delimiter row with as many cells is right under it. The cell
+  /// count is GitHub's rule, and keeps prose that merely holds a `|` prose.
+  bool _tableInterrupts(List<String> lines, int i) {
+    if (!lines[i].contains('|') || i + 1 >= lines.length) {
+      return false;
+    }
+    final next = lines[i + 1];
+    return indentWidth(next) < 4 &&
+        _isTableSeparator(next) &&
+        _splitPipes(lines[i], useDollar).length ==
+            _splitPipes(next, false).length;
   }
 
   /// Detect and parse a pipe table starting at [i] (header row + `:---:`

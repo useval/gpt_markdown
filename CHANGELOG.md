@@ -7,6 +7,8 @@
 * Text copied from a `SelectionArea` keeps paragraphs, headings and list
   items on separate lines, includes ordered list numbers, and separates table
   cells with tabs. It used to run them all together (#176).
+* A table directly under a line of text renders as a table, with no blank
+  line needed above it. It used to show as raw pipes.
 
 ## 1.4.2
 

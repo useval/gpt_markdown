@@ -68,6 +68,8 @@ what stays plain text:
 - Only a list starting at `1.` can begin inside a paragraph, so prose that
   wraps onto a line starting `14. ` stays prose. A line directly after a list
   item continues that item; leave a blank line to end the list.
+- A table can start directly under a line of text. There, its header and its
+  delimiter row need the same number of cells, or the lines stay text.
 - `**` is lenient — `**Note:**text` is bold — but a single `*` is not:
   `a*"b"*` stays as written.
 - Footnotes render where their definitions are written, numbered in the
